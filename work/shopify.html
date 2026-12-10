@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shopify Collective</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Case study: metadata strip and impact up top, then a sticky section rail on the
+   left with large images and short text to its right. Dark by default, light by choice. */
+:root {
+  --bg:#0C0F0E; --surface:#151A18; --raised:#1D2422;
+  --fg:#F2F5F3; --muted:#8C9B95; --faint:#6C7B76; --line:#242D2A;
+  --accent:#00E588; --warn:#FF5C4D; --onAccent:#04231A;
+  color-scheme: dark;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --wrap:1240px;
+  --gl:max(20px,env(safe-area-inset-left,0px));
+  --gr:max(20px,env(safe-area-inset-right,0px));
+}
+:root[data-theme="light"] {
+  --bg:#F5F7F6; --surface:#FFFFFF; --raised:#EDF1EF;
+  --fg:#111917; --muted:#596863; --faint:#7D8C87; --line:#DFE6E2;
+  --accent:#00855A; --warn:#C0392B; --onAccent:#FFFFFF;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--accent)}
+.nav .wrap{display:flex;align-items:center;gap:1.3rem;padding-block:.85rem}
+.mark{font-family:var(--display);font-weight:900;font-size:1.08rem;letter-spacing:-.045em;text-decoration:none;margin-right:auto}
+.mark i{font-style:normal;color:var(--accent)}
+.nav a.l{font-size:.84rem;font-weight:500;color:var(--muted);text-decoration:none}
+.nav a.l:hover{color:var(--fg)}
+.cv{font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid var(--accent);
+  background:var(--accent);color:var(--onAccent);border-radius:999px;padding:.36rem .95rem}
+.cv:hover{filter:brightness(1.12)}
+.tt{background:none;border:1px solid var(--line);border-radius:999px;width:32px;height:32px;cursor:pointer;color:var(--accent);font-size:.9rem;line-height:1;display:grid;place-items:center;flex:none}
+.tt:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:620px){.nav a.l.opt{display:none}}
+
+/* header */
+.head .wrap{padding-block:clamp(2.2rem,5vw,3.6rem) 0}
+.crumb{font-size:.78rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin:0 0 1.4rem}
+.crumb a{color:var(--accent);text-decoration:none}
+h1{font-family:var(--display);font-weight:900;letter-spacing:-.04em;line-height:1;margin:0;
+   font-size:clamp(2.1rem,6vw,4.4rem);max-width:17ch}
+.premise{margin:1.2rem 0 0;font-size:clamp(1.05rem,1.7vw,1.3rem);color:var(--muted);max-width:50ch}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.3rem 2rem;
+  margin-top:clamp(2rem,4vw,3rem);padding-top:1.5rem;border-top:1px solid var(--line)}
+.facts div span{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.35rem}
+.facts div b{font-weight:600;font-size:.97rem}
+
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem 2rem;
+  margin-top:1.8rem;padding:1.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.impact div{min-width:0}
+.impact .n{font-family:var(--display);font-weight:900;letter-spacing:-.035em;font-size:clamp(1.7rem,3.4vw,2.4rem);
+  line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;display:block}
+.impact .l{display:block;margin-top:.45rem;font-size:.82rem;color:var(--muted);line-height:1.35}
+.src{margin:1rem 0 0;font-size:.76rem;color:var(--faint)}
+
+.hero-img{margin-top:clamp(2rem,4vw,3rem);border-radius:12px;overflow:hidden}
+
+/* three-up summary */
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem 2.8rem;
+  margin-top:clamp(2.4rem,5vw,3.6rem)}
+.three section{border-top:2px solid var(--accent);padding-top:1rem}
+.three h2{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem;font-weight:600}
+.three p{margin:0;font-size:1rem;color:var(--fg)}
+
+/* body: sticky rail + content */
+.main{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 3.5rem;
+  margin-top:clamp(2.8rem,6vw,4.5rem);padding-bottom:2rem}
+@media (max-width:900px){.main{grid-template-columns:1fr}.rail{display:none}}
+.main > div{min-width:0}
+.rail{position:sticky;top:96px;align-self:start;font-size:.88rem}
+.rail a{display:block;padding:.4rem 0 .4rem .9rem;color:var(--faint);text-decoration:none;
+  border-left:2px solid var(--line);transition:color .15s,border-color .15s}
+.rail a:hover{color:var(--fg)}
+.rail a.on{color:var(--fg);border-left-color:var(--accent);font-weight:500}
+
+.sec{scroll-margin-top:96px;padding-bottom:clamp(2.4rem,5vw,3.6rem)}
+.sec h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.1;margin:0 0 1rem}
+.sec p{margin:0 0 1rem;max-width:62ch;color:var(--muted)}
+.sec p strong{color:var(--fg);font-weight:600}
+.shot{margin:1.6rem 0 .8rem;border-radius:10px;overflow:hidden;background:var(--raised)}
+.shot.plain{background:none}
+.cap{margin:0 0 1.6rem;font-size:.85rem;color:var(--faint);max-width:70ch}
+
+/* iteration rail */
+.iters{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:1rem;
+  overflow-x:auto;scroll-snap-type:x mandatory;align-items:start;padding-bottom:.7rem;margin:1.6rem 0 .4rem}
+@media (min-width:1100px){.iters{grid-auto-columns:minmax(0,1fr)}}
+.iters .it{scroll-snap-align:start;min-width:0}
+.iters .yr{margin:.75rem 0 .2rem;font-size:.78rem;font-weight:600;color:var(--accent)}
+.iters h4{margin:0 0 .3rem;font-size:.9rem;font-weight:600}
+.iters p{margin:0;font-size:.82rem;color:var(--muted)}
+.iters p b{color:var(--fg);font-weight:600}
+
+/* the A/B */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin:1.6rem 0 .6rem}
+@media (max-width:620px){.ab{gap:.6rem}}
+.ab .c{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.ab .c.win{border-color:var(--accent)}
+.ab .ph{display:flex;justify-content:center;padding:1.2rem .8rem 0}
+.ab .ph img{width:auto;max-height:clamp(240px,34vw,400px)}
+.ab .t{padding:.9rem 1.1rem 1.2rem}
+.ab .t h4{margin:0 0 .25rem;font-size:.95rem;font-weight:600}
+.ab .t h4 em{font-style:normal;font-family:var(--display);font-weight:800;letter-spacing:-.01em}
+.ab .c.win .t h4 em{color:var(--accent)}
+.ab .c.lose .t h4 em{color:var(--warn)}
+.ab .t p{margin:0;font-size:.85rem;color:var(--muted)}
+
+.pull{border-left:2px solid var(--accent);padding:.2rem 0 .2rem 1.2rem;margin:1.8rem 0;
+  font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.45;max-width:46ch;color:var(--fg)}
+
+/* next */
+.next{border-top:1px solid var(--line);background:var(--surface)}
+.next .wrap{padding-block:clamp(2.4rem,5vw,3.4rem)}
+.next .lab{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin:0 0 1.4rem}
+.next .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem}
+.next a{text-decoration:none;display:block}
+.next a .im{border-radius:10px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.next a:hover .im{transform:translateY(-4px)}
+.next a h4{margin:.8rem 0 .2rem;font-size:.97rem;font-weight:600}
+.next a:hover h4{color:var(--accent)}
+.next a span{font-size:.8rem;color:var(--faint)}
+
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{padding-block:2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.8rem;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="../">Vince Hudson<i>.</i></a>
+    <a class="l opt" href="../#work">Work</a>
+    <a class="l opt" href="../about.html">About</a>
+    <a class="l" href="../contact.html">Contact</a>
+    <a class="cv" href="../cv/vince-hudson-cv.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener">CV</a>
+    <button class="tt" id="tt" type="button" aria-label="Switch between light and dark">◐</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="head">
+  <div class="wrap">
+    <p class="crumb"><a href="../#work">Work</a> &nbsp;/&nbsp; Case study · Shopify · 2021–2023</p>
+    <h1>Shopify Collective, zero to launch</h1>
+    <p class="premise">Two native B2B apps that let Shopify stores source and sell each other's products — from concept to launch in July 2023.</p>
+
+    <div class="facts">
+      <div><span>Role</span><b>Senior Product Designer — design lead across four teams</b></div>
+      <div><span>Company</span><b>Shopify</b></div>
+      <div><span>Timeline</span><b>Nov 2021 – Oct 2023</b></div>
+      <div><span>Built in</span><b>Polaris, Shopify's design system</b></div>
+      <div><span>Launched</span><b>July 2023</b></div>
+    </div>
+
+    <div class="impact">
+      <div><span class="n">0→1</span><span class="l">concept to launch</span></div>
+      <div><span class="n">2</span><span class="l">native apps, retailer and supplier</span></div>
+      <div><span class="n">4</span><span class="l">teams I led design across</span></div>
+      <div><span class="n">72%</span><span class="l">of sales from Collective-sourced items came from first-time customers — Drake Related</span></div>
+    </div>
+    <p class="src">Drake Related figure as published by Shopify in their Collective success story.</p>
+
+    <div class="hero-img"><img src="../img/old-collective-lp.jpg" alt="The Shopify Collective landing page"></div>
+
+    <div class="three">
+      <section>
+        <h2>The problem</h2>
+        <p>Stores wanted to sell products they didn't hold, and brands wanted new routes to market — but partnering meant contracts, spreadsheets and manual fulfilment. Nothing about it was native to Shopify.</p>
+      </section>
+      <section>
+        <h2>The approach</h2>
+        <p>Two apps, two audiences, one marketplace. Opportunity solution trees and ideation workshops to frame it, then user flows, prototypes, research and table reads, all built in Polaris.</p>
+      </section>
+      <section>
+        <h2>What I designed</h2>
+        <p>Transactions, discovery and price lists across four teams, plus the marketing side — the Collective landing page and the retailer referral page that drove supplier sign-ups.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="main">
+    <nav class="rail" id="rail" aria-label="Sections">
+      <a href="#overview" class="on">Overview</a>
+      <a href="#transactions">Transactions</a>
+      <a href="#discovery">Discovery</a>
+      <a href="#pricing">Price lists</a>
+      <a href="#landing">The landing page</a>
+      <a href="#referral">The referral page</a>
+      <a href="#drake">Drake Related</a>
+    </nav>
+
+    <div>
+      <section class="sec" id="overview">
+        <h3>Overview</h3>
+        <p>I joined Shopify through its acquisition of eporta, where I'd led design on quoting and messaging for Europe's largest B2B interiors platform. Collective was the same problem at Shopify's scale: let stores sell each other's products without any of the manual work that normally comes with it.</p>
+        <p>It shipped as two native apps — one for retailers sourcing products, one for suppliers listing them. I was design lead across four teams as it went from concept to launch, and contributed to the UX team's vision work and the mentorship programme alongside it.</p>
+      </section>
+
+      <section class="sec" id="transactions">
+        <h3>Transactions</h3>
+        <p>Payments, returns and refunds between two businesses, which is a harder problem than it sounds — both sides need to agree what happened, and the money has to move correctly when they don't.</p>
+        <p>I also designed <strong>every transactional email for both apps</strong>, which is the part of a B2B product people actually live in.</p>
+      </section>
+
+      <section class="sec" id="discovery">
+        <h3>Discovery</h3>
+        <p>How a store finds a brand worth partnering with, and how that partnership starts. Brand favouriting, invitations with messaging attached, and points of contact so a request reaches a person rather than an inbox.</p>
+      </section>
+
+      <section class="sec" id="pricing">
+        <h3>Price lists</h3>
+        <p>What a supplier charges which retailer, and what shipping costs between them — automated, so neither side is maintaining a spreadsheet.</p>
+      </section>
+
+      <section class="sec" id="landing">
+        <h3>The landing page</h3>
+        <p>I was lead designer on the Collective landing page, working with a small team from Product Marketing, Content Design and Engineering, and designed the emails and the journeys into the product alongside it.</p>
+        <p>User research came back positive, and it has been <strong>the primary entry point to the product since launch in July 2023</strong>.</p>
+        <div class="shot plain"><img src="../img/old-collective-pg.jpg" alt="The Shopify Collective marketing page" loading="lazy"></div>
+      </section>
+
+      <section class="sec" id="referral">
+        <h3>The referral page</h3>
+        <p>As design lead I created a referral page that retailers could add to their own storefront to bring suppliers in and manage inbound leads. It had to sit inside any store theme, on any device, without looking bolted on.</p>
+        <p>I also designed the flow for adding it from inside the app in a few clicks, because a feature that needs a developer doesn't get installed.</p>
+        <p>It landed <strong>high installation rates among retailers and strong sign-up rates from new suppliers</strong>.</p>
+      </section>
+
+      <section class="sec" id="drake">
+        <h3>Drake Related</h3>
+        <p>The clearest proof the thing worked. The Drake Related team used Collective to find complementary products, partner with those brands, and add the products to their store in minutes rather than months.</p>
+        <p class="pull">72% of sales involving Collective-sourced items came from first-time customers.</p>
+        <p>That number is the argument for the whole product: sourcing someone else's products didn't cannibalise existing sales, it brought in people who hadn't bought before.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section class="next" id="next">
+  <div class="wrap">
+    <p class="lab">Next</p>
+    <div class="grid">
+      <a href="fy.html"><div class="im"><img src="../img/tile-pdp.jpg" alt="" loading="lazy" width="1600" height="1200"></div>
+        <h4>Three years as the only designer at Fy!</h4><span>Fy! · 2023–26</span></a>
+      <a href="../#archive"><div class="im"><img src="../img/old-zava.jpg" alt="" loading="lazy"></div>
+        <h4>Zava · Superdrug Online Doctor</h4><span>2016–19</span></a>
+      <a href="../#archive"><div class="im"><img src="../img/old-waitrose.jpg" alt="" loading="lazy"></div>
+        <h4>Waitrose</h4><span>2013–16</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap"><span>© 2026 Vince Hudson</span><span>Designed and built in code</span></div>
+</footer>
+</main>
+
+<script>
+(function(){
+  // theme toggle
+  var root=document.documentElement, tt=document.getElementById('tt');
+  function current(){
+    var set=root.getAttribute('data-theme');
+    if(set) return set;
+    return 'dark';
+  }
+  try{ var saved=localStorage.getItem('vh-theme'); if(saved) root.setAttribute('data-theme',saved); }catch(e){}
+  tt.addEventListener('click',function(){
+    var next = current()==='dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('vh-theme',next); }catch(e){}
+  });
+
+  // section rail highlight
+  var links=[].slice.call(document.querySelectorAll('.rail a'));
+  var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && secs.length){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id); });
+      });
+    },{rootMargin:'-20% 0px -70% 0px',threshold:0});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
