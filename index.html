@@ -1,16 +1,29 @@
-<title>Vince Hudson</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="img/favicon-64.png"><link rel="apple-touch-icon" href="img/favicon-180.png">
+<title>Vince Hudson — Product Designer</title>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vince Hudson — Product Designer">
+<meta property="og:description" content="Product designer with 21 years in the industry. Three years as the only designer at Fy!, before that Shopify, Zava and Waitrose. Design, build, prove.">
+<meta property="og:site_name" content="Vince Hudson">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Product designer with 21 years in the industry. Three years as the only designer at Fy!, before that Shopify, Zava and Waitrose. Design, build, prove.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800;900&family=Inter:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 /* Home: plain intro, what I work on, then projects as alternating image/text blocks
    that lead into the case studies. Dark by default, light by choice. */
 :root {
-  --bg:#0C0F0E; --surface:#151A18; --raised:#1D2422;
-  --fg:#F2F5F3; --muted:#8C9B95; --faint:#6C7B76; --line:#242D2A;
-  --accent:#00E588; --warn:#FF5C4D; --onAccent:#04231A;
+  --bg:#121211; --surface:#181713; --raised:#201E19;
+  --fg:#ECE8DF; --muted:#ADA69B; --faint:#A29B8F; --line:#282721;
+  --accent:#00E588; --warn:#FF5C4D; --onAccent:#04231A; --li:#FFFFFF;
   color-scheme: dark;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -18,10 +31,10 @@
   --gl:max(20px,env(safe-area-inset-left,0px));
   --gr:max(20px,env(safe-area-inset-right,0px));
 }
-:root[data-theme="light"]{
-  --bg:#F5F7F6; --surface:#FFFFFF; --raised:#EDF1EF;
-  --fg:#111917; --muted:#596863; --faint:#7D8C87; --line:#DFE6E2;
-  --accent:#00855A; --warn:#C0392B; --onAccent:#FFFFFF;
+:root[data-vh="light"]{
+  --bg:#FFFFFF; --surface:#F7F7F7; --raised:#EFEFEF;
+  --fg:#111111; --muted:#5A5A5A; --faint:#676767; --line:#E4E4E4;
+  --accent:#007A52; --warn:#C0392B; --onAccent:#FFFFFF; --li:#000000;
   color-scheme: light;
 }
 
@@ -34,16 +47,16 @@ a{color:inherit}
 
 /* nav */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--accent)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:1.3rem;padding-block:.85rem}
-.mark{font-family:var(--display);font-weight:900;font-size:1.08rem;letter-spacing:-.045em;text-decoration:none;margin-right:auto}
-.mark i{font-style:normal;color:var(--accent)}
-.nav a.l{font-size:.84rem;font-weight:500;color:var(--muted);text-decoration:none}
+.mark{font-family:var(--display);font-weight:900;font-size:1.125rem;letter-spacing:-.045em;text-decoration:none;margin-right:auto}
+.mark i{font-style:normal;color:inherit}
+.nav a.l{font-size:.875rem;font-weight:500;color:var(--muted);text-decoration:none}
 .nav a.l:hover{color:var(--fg)}
-.cv{font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid var(--accent);
-  background:var(--accent);color:var(--onAccent);border-radius:999px;padding:.36rem .95rem}
-.cv:hover{filter:brightness(1.12)}
-.tt{background:none;border:1px solid var(--line);border-radius:999px;width:32px;height:32px;cursor:pointer;color:var(--accent);font-size:.9rem;line-height:1;display:grid;place-items:center;flex:none}
+.cv{font-size:.875rem;font-weight:700;text-decoration:none;border:1px solid var(--line);
+  background:none;color:var(--fg);border-radius:999px;padding:.36rem .95rem}
+.cv:hover{border-color:var(--fg)}
+.tt{background:none;border:1px solid var(--line);border-radius:999px;width:32px;height:32px;cursor:pointer;color:var(--muted);font-size:.875rem;line-height:1;display:grid;place-items:center;flex:none}
 .tt:hover{border-color:var(--accent);color:var(--accent)}
 @media (max-width:620px){.nav a.l.opt{display:none}}
 
@@ -51,6 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero .wrap{padding-block:clamp(2.6rem,6vw,4.6rem) clamp(2rem,4vw,3rem)}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(2.1rem,4.6vw,3.9rem);
    line-height:1;letter-spacing:-.04em;margin:0;max-width:13ch;text-wrap:balance}
+h1 .ln{display:block}
 h1 .g{color:var(--accent)}
 .sub{margin:1.6rem 0 0;max-width:48ch;font-size:clamp(1rem,1.5vw,1.14rem);color:var(--muted)}
 .sub b{color:var(--fg);font-weight:500}
@@ -60,44 +74,45 @@ h1 .g{color:var(--accent)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
   gap:2rem 3rem;align-items:center}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:2.4rem}}
-.fan{position:relative;width:100%;max-width:460px;aspect-ratio:1/.92;justify-self:end;margin-inline:auto;overflow:hidden}
+.fan{position:relative;width:100%;max-width:460px;aspect-ratio:1/.92;justify-self:end;margin-inline:auto;overflow:visible}
+.hero{overflow-x:clip}
 @media (max-width:900px){.fan{justify-self:start;max-width:380px;margin-inline:0}}
 .fan img{position:absolute;bottom:0;width:52%;left:24%;transform-origin:50% 100%;
-  filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));
-  transition:transform .55s cubic-bezier(.2,.7,.3,1)}
-.fan img:nth-child(1){transform:rotate(-15deg) translate(-42%,2%)}
-.fan img:nth-child(2){transform:rotate(14deg) translate(42%,2%)}
-.fan img:nth-child(3){transform:translateY(0)}
-.fan:hover img:nth-child(1){transform:rotate(-19deg) translate(-56%,-4%)}
-.fan:hover img:nth-child(2){transform:rotate(18deg) translate(56%,-4%)}
-.fan:hover img:nth-child(3){transform:translateY(-14px)}
+  will-change:transform;backface-visibility:hidden;
+  transition:transform .5s cubic-bezier(.22,.68,.28,1)}
+.fan img:nth-child(1){transform:rotate(-9deg) translate(-30%,5%)}
+.fan img:nth-child(2){transform:rotate(8deg) translate(30%,3%)}
+.fan img:nth-child(3){transform:translateY(-4px)}
+.fan:hover img:nth-child(1){transform:rotate(-13deg) translate(-46%,-2%)}
+.fan:hover img:nth-child(2){transform:rotate(12deg) translate(46%,-4%)}
+.fan:hover img:nth-child(3){transform:translateY(-18px)}
 @media (max-width:620px){
   .fan{aspect-ratio:1/.82}
   .fan img{width:50%;left:25%}
-  .fan img:nth-child(1){transform:rotate(-11deg) translate(-40%,2%)}
-  .fan img:nth-child(2){transform:rotate(10deg) translate(40%,2%)}
+  .fan img:nth-child(1){transform:rotate(-8deg) translate(-28%,4%)}
+  .fan img:nth-child(2){transform:rotate(7deg) translate(28%,3%)}
 }
 @media (prefers-reduced-motion:reduce){.fan img{transition:none}.fan:hover img{transform:none}
   .fan:hover img:nth-child(1){transform:rotate(-15deg) translate(-42%,2%)}
   .fan:hover img:nth-child(2){transform:rotate(14deg) translate(42%,2%)}}
 
 /* what I work on */
-.does{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.does{background:var(--surface)}
 .does .wrap{padding-block:clamp(2rem,4vw,3rem)}
-.does .lab{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin:0 0 1.6rem}
+.does .lab{font-weight:400;font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin:0 0 1.6rem}
 .does .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.8rem 2.4rem}
-.does .ic{width:46px;height:46px;padding:11px;box-sizing:border-box;border-radius:13px;
+.does .ic{width:46px;height:46px;padding:11px;box-sizing:border-box;border-radius:12px;
   background:var(--accent);color:var(--onAccent);margin-bottom:1rem;display:block}
-.does h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1.05rem;margin:0 0 .4rem}
-.does p{margin:0;font-size:.9rem;color:var(--muted)}
+.does h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1rem;margin:0 0 .4rem}
+.does p{margin:0;font-size:.875rem;color:var(--muted)}
 
 /* the test */
 .test .wrap{padding-block:clamp(2.6rem,5vw,4rem)}
-.eyes{width:58px;height:58px;border-radius:17px;background:var(--accent);display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:1rem}
+.eyes{width:58px;height:58px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:1rem}
 .eye{width:11px;height:15px;border-radius:50%/40%;background:var(--onAccent);will-change:transform}
 .test h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.1;margin:0;max-width:22ch}
 .test .why{margin:.8rem 0 1.2rem;color:var(--muted);max-width:58ch}
-.prompt{margin:0 0 1.1rem;font-size:.95rem;font-weight:600;color:var(--accent)}
+.prompt{margin:0 0 1.1rem;font-size:1rem;font-weight:600;color:var(--fg)}
 .prompt span{color:var(--muted);font-weight:400}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}
 @media (max-width:700px){.vs{gap:.6rem}}
@@ -105,16 +120,16 @@ h1 .g{color:var(--accent)}
    cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;width:100%;
    transition:border-color .2s,transform .25s cubic-bezier(.2,.7,.3,1)}
 .v:hover{border-color:var(--accent);transform:translateY(-3px)}
-.v .tag{position:absolute;top:12px;left:14px;z-index:2;font-family:var(--display);font-weight:800;font-size:.8rem;color:var(--muted)}
+.v .tag{position:absolute;top:12px;left:14px;z-index:2;font-family:var(--display);font-weight:800;font-size:.875rem;color:var(--muted)}
 .v .ph{display:flex;justify-content:center;padding:1.3rem 1rem 0}
 .v .ph img{width:auto;max-height:clamp(260px,38vw,440px)}
-.v .t{padding:.95rem 1.1rem 1.2rem}
-.v .t h4{margin:0 0 .25rem;font-size:.95rem;font-weight:600}
-.v .t p{margin:0;font-size:.84rem;color:var(--muted)}
-.pick{display:inline-flex;margin-top:.9rem;border:1px solid var(--accent);color:var(--accent);
-  border-radius:999px;padding:.38rem .9rem;font-size:.84rem;font-weight:600}
+.v .t{display:block;padding:.95rem 1.1rem 1.2rem}
+.v .t h4{margin:0 0 .25rem;font-size:1rem;font-weight:600}
+.v .t p{margin:0;font-size:.875rem;color:var(--muted)}
+.pick{display:inline-flex;margin-top:.9rem;border:1px solid var(--line);color:var(--fg);
+  border-radius:999px;padding:.38rem .9rem;font-size:.875rem;font-weight:600}
 .answered .pick{display:none}
-.verdict{display:none;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.verdict{display:none;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
 .answered .verdict{display:block}
 .answered .v{cursor:default}.answered .v:hover{transform:none}
 .answered .v.win{border-color:var(--accent)}
@@ -122,27 +137,28 @@ h1 .g{color:var(--accent)}
 .verdict b{font-family:var(--display);font-weight:800}
 .v.win .verdict b{color:var(--accent)}.v.lose .verdict b{color:var(--warn)}
 .nums{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-.nums span{font-size:.76rem;font-weight:600;border-radius:999px;padding:.2rem .6rem;
-  border:1px solid var(--line);color:var(--accent);font-variant-numeric:tabular-nums}
+.nums span{font-size:.75rem;font-weight:600;border-radius:999px;padding:.2rem .6rem;
+  border:1px solid var(--line);color:var(--fg);font-variant-numeric:tabular-nums}
 .reveal{display:none;margin-top:1.5rem;color:var(--muted);max-width:62ch}
 .answered .reveal{display:block}
 .reveal b{color:var(--fg);font-weight:600}
 @media (max-width:700px){
   .v .ph{padding:.8rem .4rem 0}.v .ph img{max-height:200px}
-  .v .t{padding:.7rem .75rem 1rem}.v .t h4{font-size:.86rem}.v .t p{font-size:.77rem}
-  .pick{padding:.3rem .7rem;font-size:.78rem}.nums span{font-size:.7rem}
+  .v .t{padding:.7rem .75rem 1rem}.v .t h4{font-size:.875rem}.v .t p{font-size:.75rem}
+  .pick{padding:.3rem .7rem;font-size:.75rem}.nums span{font-size:.75rem}
 }
 
 /* featured projects */
 .feature .wrap{padding-block:clamp(2.6rem,5vw,4.2rem)}
 .feature.alt{background:var(--surface);border-block:1px solid var(--line)}
-.sec-lab{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin:0 0 1.4rem}
+.sec-lab{font-weight:400;font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin:0 0 1.4rem}
 .f-head{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:.6rem 3rem;align-items:baseline;
   padding-bottom:1.6rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
 @media (max-width:760px){.f-head{grid-template-columns:1fr}}
 .f-head h2{font-family:var(--display);font-weight:900;letter-spacing:-.045em;
   font-size:clamp(2rem,5.4vw,3.6rem);line-height:.95;margin:0}
 .f-head p{margin:0;color:var(--muted);max-width:52ch}
+.f-out{display:block;color:var(--fg);font-weight:600;margin:0 0 .5rem}
 
 .t-q{font-family:var(--display);font-weight:800;letter-spacing:-.03em;
   font-size:clamp(1.3rem,2.8vw,2rem);line-height:1.1;margin:0;max-width:24ch}
@@ -151,44 +167,46 @@ h1 .g{color:var(--accent)}
 .f-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
 .f-strip.two{grid-template-columns:repeat(2,1fr)}
 @media (max-width:760px){.f-strip,.f-strip.two{grid-template-columns:1fr 1fr}}
-.f-strip img{border-radius:10px;width:100%}
+.f-strip img{border-radius:12px;width:100%}
 .f-strip.two img{aspect-ratio:3/2;object-fit:cover;object-position:top center}
 
 .chips{display:flex;flex-wrap:wrap;gap:.45rem}
-.chips span{font-size:.78rem;font-weight:600;border-radius:6px;background:color-mix(in srgb,var(--accent) 12%,transparent);
-  padding:.26rem .6rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.chips span{font-size:.75rem;font-weight:600;border-radius:6px;background:color-mix(in srgb,var(--fg) 8%,transparent);
+  padding:.26rem .6rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .f-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;margin-top:1.8rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:var(--onAccent);
-  text-decoration:none;font-weight:700;font-size:.95rem;border-radius:999px;padding:.78rem 1.5rem;white-space:nowrap}
-.btn:hover{filter:brightness(1.1)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:none;color:var(--fg);border:1.5px solid var(--fg);
+  text-decoration:none;font-weight:700;font-size:1rem;border-radius:999px;padding:.78rem 1.5rem;white-space:nowrap}
+.btn:hover{background:var(--fg);color:var(--bg)}
 
 /* explore more */
 .more .wrap{padding-block:clamp(2.6rem,5vw,4.2rem)}
 .m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:2rem 1.6rem}
 .m-grid article{min-width:0}
-.m-grid .im{border-radius:10px;overflow:hidden;background:var(--raised);aspect-ratio:3/2;
+.m-grid .im{border-radius:12px;overflow:hidden;background:var(--raised);aspect-ratio:3/2;
   transition:transform .35s cubic-bezier(.2,.7,.3,1)}
-.m-grid article:hover .im{transform:translateY(-4px)}
+.m-grid .im{position:relative}
+.m-grid .im img.h{position:absolute;inset:0;opacity:0;transition:opacity .3s ease}
+.m-grid article:hover .im img.h,.m-grid article:focus-within .im img.h{opacity:1}
 .m-grid .im img{width:100%;height:100%;object-fit:cover;object-position:top center}
 .m-grid .im.ph{display:grid;place-items:center;background:var(--surface);border:1px dashed var(--line)}
 .m-grid .im.ph span{font-family:var(--display);font-weight:800;letter-spacing:-.03em;
   font-size:clamp(1.6rem,4vw,2.2rem);color:var(--faint)}
-.m-grid h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1.08rem;margin:.9rem 0 .2rem}
-.m-grid .k{margin:0 0 .5rem;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.m-grid h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1.125rem;margin:.9rem 0 .2rem}
+.m-grid .k{margin:0 0 .5rem;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .tags{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:0 0 .65rem}
-.tags span{font-size:.73rem;font-weight:600;border-radius:5px;background:var(--surface);
+.tags span{font-size:.75rem;font-weight:600;border-radius:6px;background:var(--surface);
   padding:.16rem .5rem;color:var(--muted);line-height:1.55}
-.m-grid p{margin:0;font-size:.9rem;color:var(--muted)}
+.m-grid p{margin:0;font-size:.875rem;color:var(--muted)}
 
 .m-list{margin-top:clamp(2.4rem,4vw,3.2rem)}
 .m-list .row{display:grid;grid-template-columns:86px minmax(0,1.1fr) minmax(0,2.4fr);gap:.3rem 1.6rem;
   padding-block:.95rem;border-top:1px solid var(--line);align-items:baseline}
 .m-list .row:last-of-type{border-bottom:1px solid var(--line)}
 @media (max-width:700px){.m-list .row{grid-template-columns:1fr}}
-.m-list .y{font-size:.82rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.m-list .y{font-size:.875rem;color:var(--faint);font-variant-numeric:tabular-nums}
 .m-list .c{font-weight:600}
-.m-list .w{font-size:.92rem;color:var(--muted)}
-.note{margin:1.4rem 0 0;font-size:.86rem;color:var(--faint);max-width:60ch}
+.m-list .w{font-size:1rem;color:var(--muted)}
+.note{margin:1.4rem 0 0;font-size:.875rem;color:var(--faint);max-width:60ch}
 
 
 /* about / experience / testimonial / brands */
@@ -201,8 +219,8 @@ h1 .g{color:var(--accent)}
 .edu h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1rem;margin:0 0 .9rem}
 .edu ul{list-style:none;margin:0;padding:0}
 .edu li{padding-block:.6rem;border-top:1px solid var(--line)}
-.edu li b{display:block;font-weight:600;font-size:.94rem}
-.edu li span{font-size:.84rem;color:var(--faint)}
+.edu li b{display:block;font-weight:600;font-size:1rem}
+.edu li span{font-size:.875rem;color:var(--faint)}
 
 .exp{background:var(--surface);border-block:1px solid var(--line)}
 .xp{list-style:none;margin:0;padding:0}
@@ -210,51 +228,676 @@ h1 .g{color:var(--accent)}
   padding-block:.85rem;border-top:1px solid var(--line);align-items:baseline}
 .xp li:last-child{border-bottom:1px solid var(--line)}
 @media (max-width:680px){.xp li{grid-template-columns:1fr}}
-.xp .y{font-size:.82rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.xp .y{font-size:.875rem;color:var(--faint);font-variant-numeric:tabular-nums}
 .xp b{font-weight:600}
-.xp .co{font-size:.92rem;color:var(--muted)}
+.xp .co{font-size:1rem;color:var(--muted)}
+.xp li.xsub{border-top:0;padding-block:.45rem;padding-left:1.5rem;position:relative}
+.xp li.xsub::before{content:"";position:absolute;left:.45rem;top:0;bottom:0;width:1px;background:var(--line)}
+.xp li.xsub:first-of-type::before{top:.2rem}
+.xp li.xsub .y,.xp li.xsub .co{font-size:.875rem}
+.xp li.xsub b{font-weight:500;font-size:1rem}
+@media (max-width:680px){.xp li.xsub{padding-left:1.1rem}}
 
 .quote blockquote{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.025em;
   font-size:clamp(1.3rem,3.2vw,2.2rem);line-height:1.22;max-width:24ch}
 .qmore{margin:1.2rem 0 0;color:var(--muted);max-width:58ch}
-.by{margin:1rem 0 0;font-size:.88rem;color:var(--faint)}
+.by{margin:1rem 0 0;font-size:.875rem;color:var(--faint)}
 .by b{color:var(--fg);font-weight:600}
 
 
-.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
-.t-grid blockquote{margin:0;background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:1.5rem 1.6rem}
-.t-grid blockquote p{margin:0;font-size:.95rem;line-height:1.55;color:var(--fg)}
-.t-grid footer{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.85rem}
-.t-grid footer b{display:block;font-weight:600}
-.t-grid footer span{color:var(--faint)}
+.quote .sec-lab{max-width:680px}
+.t-thread{max-width:680px;margin:0;display:flex;flex-direction:column;gap:1.5rem}
+.t-item{display:flex;flex-direction:column;max-width:90%}
+.t-item.r{align-self:flex-start;align-items:flex-start}
+.t-row{display:flex;gap:.75rem;align-items:flex-end}
+.t-item.r .t-row{flex-direction:row}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--raised);
+  border:1.5px solid var(--line);display:grid;place-items:center;
+  font-size:.75rem;font-weight:700;color:var(--muted)}
+.t-item blockquote{margin:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px 16px 16px 5px;padding:.9rem 1.15rem;
+  font-family:var(--body);font-weight:400;letter-spacing:normal;max-width:none;
+  font-size:1rem;line-height:1.6;color:var(--fg)}
+.t-row>blockquote{flex:1 1 auto;min-width:0}
+.t-item.r blockquote{border-radius:16px 16px 16px 5px}
+.t-by{margin:.45rem 0 0;font-size:.875rem;color:var(--faint);padding-inline-start:calc(34px + .75rem)}
+.t-item.r .t-by{padding-inline-start:calc(34px + .75rem);padding-inline-end:0}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.av.ph{background:none;border:1.5px solid var(--line);overflow:hidden;padding:1.5px}
+.t-by b{color:var(--muted);font-weight:600}
+.t-by a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:color .15s,border-color .15s}
+.t-by a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.t-by a b{color:inherit}
+.t-ctx{display:block;margin-top:.15rem;color:var(--faint);font-size:.75rem}
+@media (max-width:560px){.t-item{max-width:100%}}
 .brands{border-top:1px solid var(--line)}
-.bl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
-.bl li{border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font-size:.88rem;color:var(--muted)}
 
 /* contact */
 .end{border-top:1px solid var(--line)}
 .end .wrap{padding-block:clamp(2.8rem,5vw,4.2rem)}
-.end h2{font-family:var(--display);font-weight:900;letter-spacing:-.04em;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1;margin:0;max-width:14ch}
-.end h2 .g{color:var(--accent)}
-.end p{color:var(--muted);max-width:46ch;margin:1.2rem 0 0}
+.end h2{font-family:var(--display);font-weight:900;letter-spacing:-.04em;font-size:clamp(1.9rem,4.8vw,3.2rem);line-height:1;margin:0;max-width:15ch}
+.end h2 .g{color:inherit}
+.end p{color:var(--muted);max-width:70ch;margin:1.1rem 0 0}
+.facts{display:grid;grid-template-columns:1fr;gap:1.1rem;margin-top:clamp(1.8rem,3.5vw,2.4rem);padding-top:1.5rem;border-top:1px solid var(--line)}
+.facts div span{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.35rem}
+.facts div b{font-weight:600;font-size:1rem}
+.facts a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.facts a:hover{color:var(--accent)}
+.glinks{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;margin-top:1.6rem}
+.glinks a{display:inline-flex;align-items:center;gap:.5rem;
+  font-size:1rem;font-weight:600;text-decoration:none;border:1.5px solid var(--line);
+  border-radius:999px;padding:.5rem 1.15rem;color:var(--fg);background:none;
+  transition:border-color .15s,color .15s,background .15s}
+.glinks a:hover{border-color:var(--accent);color:var(--accent)}
+.glinks a.o{border-color:var(--fg);color:var(--fg)}
+.glinks a.o:hover{background:var(--accent);color:var(--onAccent)}
+.glinks svg{width:1em;height:1em;flex:0 0 auto}
+.cpw{display:inline-flex;align-items:center;gap:.5rem;font-size:1rem;font-weight:600;
+  border:1.5px solid var(--line);border-radius:999px;padding:.5rem 1.15rem;color:var(--fg);
+  transition:border-color .15s,color .15s}
+.cpw:hover{border-color:var(--accent);color:var(--accent)}
+.cpw a{display:inline-flex;align-items:center;gap:.5rem;color:inherit;text-decoration:none}
+.glinks .cpw a{border:0;padding:0;border-radius:0;background:none}
+.cpt{display:grid;align-items:center}
+.cpt>span{grid-area:1/1;transition:opacity .12s}
+.cpt .t2{opacity:0;justify-self:start}
+.cpw.done .cpt .t1{opacity:0}
+.cpw.done .cpt .t2{opacity:1}
+.cpw svg{width:1em;height:1em;flex:0 0 auto}
+.cp{background:none;border:0;padding:0;margin:0;color:inherit;cursor:pointer;display:inline-flex;
+  opacity:0;transition:opacity .15s}
+.cpw:hover .cp,.cp:focus-visible{opacity:.75}
+.cp:hover{opacity:1}
+@media (hover:none){.cp{opacity:.75}}
+.cpw.done{border-color:var(--accent);color:var(--accent)}
+.glinks svg.li{width:.92em;height:.92em;fill:var(--li)}
 .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
-.links a,.links button{font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;text-decoration:none;
+.links a,.links button{font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;text-decoration:none;
   border:1px solid var(--line);background:none;color:var(--fg);border-radius:999px;padding:.5rem 1.05rem;display:inline-flex;align-items:center}
 .links a:hover,.links button:hover{border-color:var(--accent);color:var(--accent)}
-.fine{margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.78rem;color:var(--faint)}
+.fine{margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.75rem;color:var(--faint)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{padding-block:2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.875rem;color:var(--faint)}
+.fine .bm{height:.95em;width:auto;vertical-align:-.12em;margin-right:.35em;opacity:.85}
+.fine .bm.sq{height:.85em}
+.fine .cr{display:inline-flex;align-items:center}
+.fine .ver b{color:var(--fg);font-weight:600}
+.fine .ver{flex:1 1 auto}
+@media (max-width:760px){.fine .ver{flex-basis:100%}}
+.av-now{color:var(--fg);font-weight:600}
+.bl{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(6,1fr);gap:2.4rem 1.5rem;align-items:center;justify-items:center}
+.bl li{display:flex;align-items:center;justify-content:center}
+.bl .lg{display:block;background:currentColor;color:var(--fg);opacity:.9;
+  -webkit-mask:var(--l) center/contain no-repeat;mask:var(--l) center/contain no-repeat}
+@media (max-width:900px){.bl{grid-template-columns:repeat(4,1fr);gap:2rem 1.2rem}}
+@media (max-width:560px){.bl{grid-template-columns:repeat(3,1fr);gap:1.6rem 1rem}
+  .bl .lg{transform:scale(.8)}}
+.arch .more{margin:.6rem 0 0}
+.arch .more a{color:var(--fg);text-decoration:underline;font-weight:600;font-size:.875rem}
+.arch .more a:hover{text-decoration:underline}
+.nav .mark{margin-right:.65rem}
+.hcta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.hcta a{font-size:1rem;font-weight:600;text-decoration:none;border-radius:999px;padding:.6rem 1.25rem}
+.hcta a.p{background:var(--accent);color:var(--onAccent);border:1.5px solid var(--accent)}
+.hcta a.p:hover{filter:brightness(1.1)}
+.hcta a.s{border:1.5px solid var(--fg);color:var(--fg)}
+.hcta a.s:hover{border-color:var(--accent);color:var(--accent)}
 
+/* --- vertical rhythm: one generous, consistent gap between every section,
+       and a minimum height so short sections get air rather than crowding --- */
+.does .wrap,
+.feature .wrap,
+.more .wrap,
+.about .wrap,
+.exp .wrap,
+.quote .wrap,
+.brands .wrap,
+.end .wrap{padding-block:clamp(4.5rem,9vw,8rem)}
+.hero .wrap{padding-block:clamp(3.5rem,7vw,6rem) clamp(4.5rem,9vw,8rem)}
+
+
+/* --- testimonials as a card grid (Figma note: stack like this on desktop, 3 across) --- */
+.t-thread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;
+  max-width:none;margin:0;align-items:start}
+.t-item,.t-item.r{max-width:none;align-self:start;align-items:stretch;display:flex;flex-direction:column}
+.t-item .t-row,.t-item.r .t-row{flex-direction:column;align-items:flex-start;gap:.9rem}
+.t-item blockquote,.t-item.r blockquote{border-radius:12px;width:100%;max-width:none}
+.t-item .t-by,.t-item.r .t-by{padding-inline:0;margin-top:.7rem}
+@media (max-width:1000px){.t-thread{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.t-thread{grid-template-columns:1fr}}
+
+/* testimonials: the strongest quote runs double width, the rest fall into a 2x2 */
+.t-thread > .t-item:first-child{grid-column:span 2}
+.t-thread > .t-item:first-child blockquote{font-size:1rem}
+@media (max-width:1000px){.t-thread > .t-item:first-child{grid-column:span 2}}
+@media (max-width:640px){.t-thread > .t-item:first-child{grid-column:span 1}}
+
+/* avatar sits beside the name under the quote, not above it */
+.t-item,.t-item.r{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);
+  grid-template-areas:"q q" "av by";gap:.75rem .7rem;align-items:center}
+.t-item .t-row,.t-item.r .t-row{display:contents}
+.t-item blockquote,.t-item.r blockquote{grid-area:q;margin:0}
+.t-item .av,.t-item.r .av{grid-area:av}
+.t-item .t-by,.t-item.r .t-by{grid-area:by;margin:0;padding-inline:0}
+
+/* anchored sections clear the sticky header */
+#work,#archive,#about,#contact,#words{scroll-margin-top:78px}
+
+/* ── desktop restructure: a label rail down the left, content in a readable measure ── */
+@media (min-width:1000px){
+  .does .wrap,.about .wrap,.exp .wrap,.quote .wrap,.brands .wrap{
+    display:grid;grid-template-columns:140px minmax(0,1fr);
+    column-gap:4.5rem;align-items:start}
+  .does .wrap > .lab,.about .wrap > .sec-lab,.exp .wrap > .sec-lab,
+  .quote .wrap > .sec-lab,.brands .wrap > .sec-lab{
+    grid-column:1;grid-row:1;margin:0;padding-top:.4rem;max-width:none;
+    position:sticky;top:96px}
+  .does .wrap > :not(.lab),.about .wrap > :not(.sec-lab),.exp .wrap > :not(.sec-lab),
+  .quote .wrap > :not(.sec-lab),.brands .wrap > :not(.sec-lab){grid-column:2}
+
+  /* intro sits beside education instead of a void between them */
+  .a-grid{grid-template-columns:minmax(0,1fr) 240px;gap:0 4rem}
+  .a-grid p{max-width:58ch}
+  .a-grid p.big{max-width:26ch}
+
+  /* experience reads as a list, not a table stretched to the window */
+  .xp{max-width:760px}
+  .xp li{grid-template-columns:92px minmax(0,1fr) minmax(0,200px);gap:.2rem 1.8rem}
+
+  /* five quotes, two even columns, nothing spanning */
+  .t-thread{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+  .t-thread > .t-item:first-child{grid-column:auto}
+  .t-thread > .t-item:first-child blockquote{font-size:1rem}
+
+  /* the sign-off line holds on one line on desktop */
+  .end h2{max-width:none}
+}
+
+/* byline sits inside the card, so it reads as a quote card not a chat bubble */
+.t-item,.t-item.r{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:1.1rem 1.2rem;gap:.95rem .7rem;align-items:center}
+.t-item blockquote,.t-item.r blockquote{
+  background:none;border:0;border-radius:0;padding:0}
+.t-item .t-by,.t-item.r .t-by{margin:0;padding:0;font-size:.875rem}
+.t-item .av,.t-item.r .av{align-self:center}
+
+
+/* career numbers, loud on purpose */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 2.5rem;
+  margin:clamp(2.6rem,5vw,4rem) 0 0;padding-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column;gap:.7rem}
+.stats dt{font-family:var(--display);font-weight:900;letter-spacing:-.05em;line-height:.85;
+  font-size:clamp(3.4rem,8vw,6.5rem);color:var(--fg);font-variant-numeric:tabular-nums}
+.stats dd{margin:0;font-size:1rem;color:var(--muted);max-width:18ch}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* what I work on, as plain text inside About */
+.won{margin-top:clamp(2.2rem,4vw,3.2rem)}
+.won h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1rem;margin:0 0 .9rem}
+.won ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 3rem}
+.won li{color:var(--muted);font-size:.875rem;line-height:1.55;max-width:44ch}
+.won li b{color:var(--fg);font-weight:600}
+@media (max-width:700px){.won ul{grid-template-columns:1fr}}
+/* testimonials: three showing, the rest behind a button */
+.t-item[hidden]{display:none!important}
+.t-morebtn{justify-self:start;width:max-content;margin-top:1.4rem;background:none;border:1.5px solid var(--line);color:var(--fg);
+  border-radius:999px;padding:.5rem 1.15rem;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.t-morebtn:hover{border-color:var(--fg)}
+@media (min-width:1000px){.t-thread > .t-item:first-child{grid-row:span 2}}
+
+/* project block: image either side, the copy between them */
+.trio,.vs.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1fr);
+  gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.trio-c h2{font-family:var(--display);font-weight:900;letter-spacing:-.045em;
+  font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:.95;margin:0 0 1rem}
+.trio-c p{margin:0 0 .9rem;color:var(--muted)}
+.trio-c .f-out{color:var(--fg);font-weight:600}
+.trio-c .t-q{margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid var(--line);font-size:clamp(1.15rem,1.9vw,1.5rem);max-width:none}
+.trio-c .why{margin:.7rem 0 .9rem;max-width:none}
+.trio-c .reveal{margin-top:0;max-width:none}
+.trio-c .chips{margin:1.2rem 0 1.4rem}
+.trio > img{width:100%;border-radius:12px;aspect-ratio:6/5;object-fit:cover;object-position:top center;display:block}
+@media (max-width:999px){
+  .trio,.vs.trio{grid-template-columns:1fr 1fr;align-items:start}
+  .trio-c{grid-column:1 / -1;order:-1}
+}
+
+/* stats: five across, accent numerals, counted up on first view */
+.stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6rem 2rem}
+.stats dt{color:var(--accent);font-size:clamp(3rem,6.6vw,5.5rem)}
+.statband .wrap{padding-block:clamp(1.6rem,3vw,2.4rem) clamp(2.4rem,5vw,3.6rem)}
+.statband .stats{margin:0;padding-top:clamp(1.8rem,3.5vw,2.6rem)}
+.about .stats.top{margin:0 0 clamp(2.4rem,5vw,3.6rem);padding:0 0 clamp(2rem,4vw,3rem);border-top:0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:first-child{grid-column:1 / -1}}
+
+/* six stats, pulled up into the first screen */
+.stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.6rem 1.6rem}
+.stats dt{font-size:clamp(2.8rem,5.6vw,5rem)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:first-child{grid-column:auto}}
+@media (min-width:900px){
+  .hero .wrap{padding-bottom:clamp(1.6rem,3vw,2.4rem)}
+  .statband .wrap{padding-top:0}
+  .statband .stats{padding-top:clamp(1.4rem,2.4vw,2rem)}
+}
+
+/* ── v9: one textured panel, results as the big type, stats timeline ── */
+.feature.pan{position:relative;overflow:hidden;border:0;isolation:isolate}
+.feature.pan::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;pointer-events:none}
+.feature.pan .wrap{position:relative}
+
+/* Fy!: warm grainy gradient, the one loud moment */
+.p-fy{--fg:#19130b;--muted:rgba(25,19,11,.88);--faint:rgba(25,19,11,.82);--line:rgba(25,19,11,.3);--bg:#f26f63;color:var(--fg);
+  background:
+    radial-gradient(55% 70% at 12% 8%,#ffb3a1 0,rgba(255,179,161,0) 62%),
+    radial-gradient(50% 65% at 92% 22%,#f4688c 0,rgba(244,104,140,0) 64%),
+    radial-gradient(60% 60% at 70% 100%,#f9a9c6 0,rgba(249,169,198,0) 62%),
+    radial-gradient(45% 55% at 0% 90%,#ff9a7a 0,rgba(255,154,122,0) 60%),
+    #f26f63}
+.p-fy::before{opacity:.75}
+.p-fy .sec-lab{color:var(--faint)}
+/* Shopify and eporta stay dark, with grain and one soft glow */
+.p-sh::before,.p-ep::before{opacity:.2}
+.p-sh::after,.p-ep::after{content:"";position:absolute;z-index:-2;width:70vw;height:70vw;max-width:980px;max-height:980px;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+.p-sh::after{right:-14vw;top:-12vw;background:radial-gradient(circle,#19b37d 0,rgba(25,179,125,0) 68%)}
+.p-ep::after{left:-16vw;top:-8vw;background:radial-gradient(circle,#3a63ff 0,rgba(58,99,255,0) 68%)}
+
+.pres{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(1rem,2.5vw,2.4rem);align-items:end;margin:0 0 .5rem}
+.pco{font-family:var(--display);font-weight:900;letter-spacing:-.04em;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1;margin:0;grid-column:1 / -1}
+.pbig{grid-column:1;margin:.04em 0 0 -.04em;font-family:var(--display);font-weight:900;letter-spacing:-.065em;line-height:.82;white-space:nowrap;
+  font-size:clamp(5.2rem,21vw,19rem);font-variant-numeric:tabular-nums}
+.pbig i{font-style:normal;letter-spacing:0;margin:0 .02em}
+.p-fy .pbig{font-size:clamp(4.4rem,16.5vw,15rem)}
+.p-sh .pbig i,.p-ep .pbig i{color:var(--accent)}
+.plab{grid-column:2;margin:0 0 1.1em;max-width:22ch;font-size:clamp(.95rem,1.25vw,1.125rem);font-weight:600;line-height:1.35;color:var(--fg)}
+@media (max-width:820px){.pres{grid-template-columns:1fr}.plab{grid-column:1;margin:.9rem 0 1.4rem;max-width:30ch}}
+
+.pan .trio > img,.pan .vs > .v{position:relative;z-index:1;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.pan .trio > img{border:0}
+.p-fy .v{--fg:#f1ede4;--muted:#b9b3a6;--line:#2e2b25;--surface:#15130f;--accent:#00E588;--warn:#FF5C4D;--onAccent:#04231A;background:#15130f;color:var(--fg);border-color:transparent}
+.pan .trio,.pan .vs.trio{margin-top:clamp(1.4rem,3vw,2.6rem)}
+.p-fy.feature .answered .v.lose{opacity:1}
+.p-fy.feature .answered .v.lose .ph{opacity:.45}
+.p-fy.feature .answered .v.win{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),0 30px 60px rgba(0,0,0,.3)}
+
+.tline{list-style:none;margin:clamp(2.4rem,5vw,4rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tl-h{margin:clamp(2.4rem,5vw,4rem) 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.15;letter-spacing:-.015em;color:var(--fg)}
+.tl-h + .tline{margin-top:1.6rem}
+.tline li{position:relative;border-top:2px solid var(--fg);padding:1.2rem 1.2rem 0 0;display:grid;gap:.15rem;align-content:start}
+.tline li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--fg)}
+.tline b{font-family:var(--display);font-weight:900;letter-spacing:-.045em;line-height:1;font-size:clamp(1.8rem,3.2vw,2.8rem)}
+.tline .st{font-size:.875rem;font-weight:600}
+.tline .yr{margin-top:.6rem;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.tline .d{font-size:.875rem;color:var(--muted);line-height:1.45}
+@media (max-width:820px){
+  .tline{grid-template-columns:1fr}
+  .tline li{border-top:0;border-left:2px solid var(--fg);padding:0 0 1.6rem 1.3rem}
+  .tline li:last-child{padding-bottom:0}
+  .tline li::before{top:0;left:-7px}
+}
+
+/* serif for logo and titles */
+:root{--display:"DM Serif Display","Playfair Display",Georgia,"Times New Roman",serif}
+.mark,h1,.test h2,.f-head h2,.t-q,.end h2,.stats dt,.trio-c h2,.pco,.pbig,.tline b{font-weight:400;letter-spacing:-.022em}
+h1{letter-spacing:-.03em;line-height:.98}
+.pbig{letter-spacing:-.04em}
+.mark{font-size:1.35rem;letter-spacing:-.01em}
+.won h3,.edu h3,.m-grid h3,.does h3,.v .tag,.verdict b{font-family:inherit}
+
+/* A and B as bold circled labels */
+.v .tag{top:14px;left:14px;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;
+  background:var(--fg);color:var(--surface);font-family:inherit;font-weight:800;font-size:1.125rem;line-height:1}
+.answered .v.win .tag{background:var(--accent);color:var(--onAccent)}
+@media (max-width:700px){.v .tag{top:10px;left:10px;width:2rem;height:2rem;font-size:1rem}}
+
+/* hero in the same language as the panels: big serif, grain, one warm glow */
+.hero,.statband{position:relative;isolation:isolate}
+.hero{overflow:hidden}
+.hero::before,.statband::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.2;pointer-events:none}
+.hero::after{content:"";position:absolute;z-index:-2;right:-10vw;top:-16vw;width:62vw;height:62vw;max-width:940px;max-height:940px;border-radius:50%;
+  filter:blur(90px);opacity:.42;pointer-events:none;
+  background:radial-gradient(circle at 40% 45%,#ff6a5c 0,rgba(244,104,140,.55) 38%,rgba(249,169,198,0) 68%)}
+.hero h1{font-size:clamp(3rem,6.8vw,6rem);line-height:.94;letter-spacing:-.035em}
+@media (min-width:900px){.hero .wrap{padding-top:clamp(2.4rem,4.2vw,3.8rem)}}
+.hero .sub{max-width:44ch}
+@media (max-width:899px){.hero::after{right:-40vw;top:auto;bottom:-10vw;width:120vw;height:120vw}}
+
+/* launch film in the Shopify block */
+.trio > video{width:100%;height:auto;border-radius:12px;aspect-ratio:4/5;object-fit:cover;display:block;background:#000;position:relative;z-index:1;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+@media (max-width:999px){.trio > video{aspect-ratio:1/1}}
+.trio > img.wide{aspect-ratio:1600/939;object-position:center}
+.trio > .swap{display:block;position:relative;z-index:1;border-radius:12px;overflow:hidden;aspect-ratio:1600/939;box-shadow:0 30px 60px rgba(0,0,0,.3);min-width:0}
+.swap img{display:block;width:100%;height:100%;object-fit:cover}
+.swap img.h{position:absolute;inset:0;opacity:0;transition:opacity .3s ease}
+.swap:hover img.h,.swap:focus img.h{opacity:1}
+@media (min-width:1000px){.trio > .swap{aspect-ratio:1/1}}
+/* square on phones too; the two images are cropped square, so nothing is clipped */
+@media (max-width:999px){.trio > .swap{aspect-ratio:1/1}}
+/* eporta: the result label lines up with the film's left edge and stays on one line where it fits */
+@media (min-width:1000px){
+  .p-ep .pres{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);column-gap:clamp(1.6rem,3.5vw,3.4rem)}
+  .p-ep .plab{max-width:none;text-wrap:balance}
+  .p-ep .pbig{font-size:clamp(5.2rem,16vw,14.2rem)}
+}
+/* result labels a touch larger on desktop */
+@media (min-width:1000px){.plab{font-size:clamp(1.2rem,1.55vw,1.4rem);line-height:1.3;max-width:24ch}.p-ep .plab{max-width:42ch;text-wrap:balance}}
+/* Shopify block: image, copy and film all start on the same top line */
+.p-sh .trio{align-items:start}
+
+/* copy beside a wide film */
+.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(1.6rem,3.5vw,3.4rem);align-items:center;margin-top:clamp(1.4rem,3vw,2.6rem)}
+.duo > video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+@media (max-width:899px){.duo{grid-template-columns:1fr}}
+.trio-c p a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
+
+/* the lower sections in the same language: grain, serif section titles, serif intro */
+.quote,.about,.exp,.brands,.more,.end,.next,.head{position:relative;isolation:isolate}
+.quote::before,.about::before,.exp::before,.brands::before,.more::before,.end::before,.next::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.2;pointer-events:none}
+.quote .sec-lab,.about .sec-lab,.exp .sec-lab,.brands .sec-lab,.more .sec-lab{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,2.5vw,2.3rem);
+  line-height:1.05;letter-spacing:-.02em;text-transform:none;color:var(--fg)}
+.a-grid p.big{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,2.9vw,2.5rem);line-height:1.14;letter-spacing:-.02em;color:var(--fg)}
+.about::after{content:"";position:absolute;z-index:-2;left:-18vw;bottom:-22vw;width:60vw;height:60vw;max-width:900px;max-height:900px;border-radius:50%;filter:blur(100px);opacity:.28;pointer-events:none;
+  background:radial-gradient(circle,#ff6a5c 0,rgba(244,104,140,.5) 40%,rgba(249,169,198,0) 68%)}
+.about{overflow:clip}
+@media (min-width:1000px){
+  .about .wrap,.exp .wrap,.quote .wrap,.brands .wrap{grid-template-columns:210px minmax(0,1fr);column-gap:3.5rem}
+  .about .wrap > .sec-lab,.exp .wrap > .sec-lab,.quote .wrap > .sec-lab,.brands .wrap > .sec-lab{padding-top:0}
+  .a-grid p.big{max-width:20ch}
+}
+.t-morebtn{border-color:var(--muted)}
+/* What I work on: the small icons back beside each line */
+.won li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:.9rem;align-items:start;max-width:none}
+.won .ic{width:40px;height:40px;padding:9px;box-sizing:border-box;border-radius:10px;background:#000;color:#00E588;display:block}
+.won li > span{max-width:44ch}
+
+/* the tall first quote fills both rows, so the grid ends on one line and the button sits under it */
+@media (min-width:1000px){
+  .t-thread > .t-item:first-child{align-self:stretch;grid-template-rows:1fr auto}
+  .t-thread > .t-item:first-child blockquote{align-self:start}
+}
+
+@media (min-width:1150px){.xp li{grid-template-columns:92px minmax(0,1fr) minmax(0,270px)}.xp .co{white-space:nowrap}}
+@media (min-width:1000px) and (max-width:1220px){.bl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* text over the glows needs more contrast than over flat black */
+:root:not([data-vh="light"]) .p-sh,:root:not([data-vh="light"]) .p-ep,:root:not([data-vh="light"]) .hero,:root:not([data-vh="light"]) .about{--muted:#C6C1B7;--faint:#B5AFA4}
+:root:not([data-vh="light"]) .p-sh .chips span,:root:not([data-vh="light"]) .p-ep .chips span{color:#D9D4CA}
+
+/* footer */
+.ft{position:relative;isolation:isolate;border-top:1px solid var(--line);margin-top:0}
+.ft::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.2;pointer-events:none}
+.ft .wrap{padding-block:clamp(2.4rem,5vw,3.6rem) clamp(1.6rem,3vw,2.2rem)}
+.ft-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1.2rem 2.4rem}
+.ft-mark{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1;color:var(--fg);text-decoration:none}
+.ft-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}
+.ft-nav a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:600}
+.ft-nav a:hover{color:var(--fg)}
+.ft .fine{margin-top:clamp(1.6rem,3vw,2.4rem)}
+/* the CV button is the primary action wherever the contact links appear */
+.glinks a.o{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.glinks a.o:hover{background:var(--accent);border-color:var(--accent);color:var(--onAccent);filter:brightness(1.1)}
+.pull{color:var(--fg)}
+.cv{border-color:var(--accent);background:var(--accent);color:var(--onAccent)}
+.cv:hover{border-color:var(--accent);filter:brightness(1.1)}
+.mark i,.ft-mark i{font-style:normal;color:var(--accent)}
+.nav .mark{margin-right:auto}
+
+/* a visible rule above the footer name */
+.ft{border-top:0}
+.ft .wrap{padding-top:0}
+.ft-top{border-top:1px solid color-mix(in srgb,var(--fg) 28%,transparent);padding-top:clamp(2rem,4vw,3rem)}
+
+.ft-nav a{display:inline-flex;align-items:center;gap:.5rem;font-size:1rem;color:var(--fg)}
+.ft-nav a:hover{color:var(--accent)}
+.ft-nav svg.li{width:1em;height:1em;fill:currentColor;flex:none}
+
+/* hero phones: fan out with a soft overshoot, settle back with ease-in-out */
+.fan img{transition:transform .65s cubic-bezier(.45,0,.55,1)}
+.fan:hover img{transition:transform .7s cubic-bezier(.34,1.45,.5,1)}
+@media (prefers-reduced-motion:reduce){
+  .fan img,.fan:hover img{transition:transform .4s ease-in-out!important}
+  .fan:hover img:nth-child(1){transform:rotate(-13deg) translate(-46%,-2%)}
+  .fan:hover img:nth-child(2){transform:rotate(12deg) translate(46%,-4%)}
+  .fan:hover img:nth-child(3){transform:translateY(-18px)}
+}
+
+/* card links, photo in About, testimonial button in the gap */
+.m-grid h3 a{color:inherit;text-decoration:none}
+.m-grid h3 a:hover,.m-grid .mcs:hover{text-decoration:underline}
+.m-grid .mcs{color:var(--fg);font-weight:600;text-decoration:none;white-space:nowrap}
+.m-grid .im > a{position:absolute;inset:0;z-index:2}
+.a-port{width:88px;height:88px;border-radius:50%;display:block;margin:0 0 1.4rem;object-fit:cover}
+@media (min-width:1000px){.about .wrap > .a-port{grid-column:2}
+  .t-thread > .t-item:first-child{align-self:start;grid-template-rows:none}}
+.t-morebtn.ingap{position:relative;z-index:1}
+
+/* Fy!: the question sits in its own dark card, like the A and B options either side */
+.p-fy .qbox{--fg:#f1ede4;--muted:#b9b3a6;background:#15130f;color:var(--fg);border-radius:12px;padding:1.4rem 1.4rem 1.2rem;margin:0 0 1.4rem;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.p-fy .qbox .t-q{margin:0;padding:0;border:0;color:var(--fg)}
+.p-fy .qbox p{color:var(--muted)}
+.p-fy .qbox .prompt{color:var(--fg);margin-bottom:0}
+.p-fy .qbox .prompt span{color:var(--muted)}
+.p-fy .qbox .reveal{margin:.9rem 0 0}
+.p-fy .qbox .reveal b{color:var(--fg)}
+.p-fy .trio-c .chips{margin:1rem 0 1.4rem}
+
+/* A/B cards: clearer "you can pick this" hover, and results as tick / cross lists */
+.v{transition:border-color .2s,box-shadow .2s,transform .25s cubic-bezier(.2,.7,.3,1)}
+.v .tag,.pick{transition:background-color .2s,color .2s,border-color .2s}
+#testwrap:not(.answered) .v:hover,#testwrap:not(.answered) .v:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),0 30px 60px rgba(0,0,0,.3);outline:0}
+#testwrap:not(.answered) .v:hover .tag,#testwrap:not(.answered) .v:focus-visible .tag{background:var(--accent);color:var(--onAccent)}
+#testwrap:not(.answered) .v:hover .pick,#testwrap:not(.answered) .v:focus-visible .pick{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.res{display:grid;gap:.45rem;margin-top:.6rem}
+.res > span{display:grid;grid-template-columns:1.25rem 1fr;gap:.5rem;align-items:start;color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.res svg{width:1.25rem;height:1.25rem;border-radius:50%;padding:.22rem;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:.05rem}
+.res .yes svg{background:var(--accent);stroke:var(--onAccent)}
+.res .no svg{background:var(--warn);stroke:#2a0b07}
+
+/* Fy!: copy on the left, A and B side by side on the right */
+@media (min-width:1000px){.p-fy .vs.trio{grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,1fr)}}
+
+/* Fy!: case-study button sits with the summary, above the question card */
+.p-fy .trio-c > .btn{margin:0 0 1.6rem}
+.p-fy .qbox{margin-bottom:0}
+
+/* Fy!: on desktop the question card's bottom edge lines up with the bottom of the A and B cards */
+@media (min-width:1000px){
+  .p-fy .vs.trio{align-items:stretch}
+  .p-fy .vs.trio .trio-c{display:flex;flex-direction:column;align-items:flex-start}
+  .p-fy .vs.trio .trio-c > *{max-width:100%}
+  .p-fy .vs.trio .qbox{margin-top:auto;align-self:stretch}
+  .p-fy .vs.trio > .v{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+}
+
+/* Fy!: a small moving arrow after "Pick A or B", pointing at the cards (right on desktop, down on phones) */
+.p-fy .prompt span{white-space:nowrap}
+.p-fy .prompt .arr{display:inline-block;vertical-align:-.36em;margin-left:.55rem;width:1.75rem;height:1.75rem;transform:rotate(90deg)}
+.p-fy .prompt .arr svg{display:block;width:100%;height:100%;fill:none;stroke:#00E588;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:arrnudge 1.3s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes arrnudge{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}
+@media (min-width:1000px){.p-fy .prompt .arr{transform:none}}
+.answered .prompt .arr{display:none}
+
+/* Shopify: on desktop the page image is the same 4:5 shape and height as the film; square crops stay on phones */
+.swap img.tall{display:none}
+@media (min-width:1000px){.trio > .swap{aspect-ratio:4/5}.swap img.sq{display:none}.swap img.tall{display:block}}
+/* eporta headline number at the same size as the Fy! one (the largest that still lets its label line up with the film) */
+@media (min-width:1000px){.p-ep .pbig{font-size:clamp(4.4rem,16.5vw,15rem)}}
+/* About: the opening line runs to five lines on desktop */
+@media (min-width:1000px){.a-grid p.big{max-width:24ch;text-wrap:balance}}
+
+/* Lower half of the homepage alternates: flat tone, then grain, so sections read as separate bands */
+.more,.about,.brands{background:var(--surface);border-block:1px solid var(--line)}
+.more::before,.about::before,.brands::before{display:none}
+.exp{background:transparent;border-block:0}
+.about + .exp,.more + .quote{border-top:0}
+
+/* About: the section title stays in view while scrolling, like the other sections (it has to span the portrait row and the text row) */
+@media (min-width:1000px){.about .wrap > .sec-lab{grid-row:1 / span 2;align-self:start}}
+
+/* Testimonials: the photo centres on the name line, however many lines the caption runs to */
+.t-item .av,.t-item.r .av{align-self:start}
+.t-item .t-by,.t-item.r .t-by{align-self:start;padding-top:calc((34px - 1.62em)/2)}
+
+/* Experience: a short dash joins each contract row to the line beside it, so the indent reads as "part of the role above" */
+.xp li.xsub{padding-left:2rem}
+.xp li.xsub::before{background:color-mix(in srgb,var(--fg) 30%,transparent)}
+.xp li.xsub::after{content:"";position:absolute;left:.45rem;top:50%;width:1rem;height:1px;background:color-mix(in srgb,var(--fg) 30%,transparent)}
+.xp li.xsub:has(+ li:not(.xsub))::before{bottom:50%}
+@media (max-width:680px){.xp li.xsub{padding-left:1.5rem}.xp li.xsub::after{width:.7rem}}
+
+/* Testimonial photos: green ring with a small gap, as before */
+.av.ph{border:2px solid var(--accent);padding:2px}
+
+/* footer rule runs the full width of the page */
+.ft{border-top:1px solid color-mix(in srgb,var(--fg) 28%,transparent)}
+.ft-top{border-top:0}
+
+/* Shopify and eporta panels carry their own colour across the whole panel, the way Fy! does:
+   Shopify deep green, eporta deep blue. Kept dark enough for the light text. Same in light and dark theme. */
+.p-sh,.p-ep{--fg:#f4f1ea;--muted:rgba(244,241,234,.88);--faint:rgba(244,241,234,.8);--line:rgba(244,241,234,.28);--accent:#00E588;--onAccent:#04231A;color:var(--fg)}
+:root .p-sh,:root .p-ep{--muted:rgba(244,241,234,.88);--faint:rgba(244,241,234,.8)}
+.p-sh{--bg:#0d3d2e;background:
+    radial-gradient(55% 70% at 90% 6%,#17734f 0,rgba(23,115,79,0) 64%),
+    radial-gradient(50% 60% at 8% 96%,#126046 0,rgba(18,96,70,0) 62%),
+    radial-gradient(45% 55% at 62% 100%,#0a2a20 0,rgba(10,42,32,0) 60%),
+    radial-gradient(40% 50% at 0% 0%,#082219 0,rgba(8,34,25,0) 62%),
+    #0d3d2e}
+.p-ep{--bg:#15256a;background:
+    radial-gradient(55% 70% at 6% 8%,#2f52d6 0,rgba(47,82,214,0) 64%),
+    radial-gradient(50% 60% at 94% 92%,#2440a8 0,rgba(36,64,168,0) 62%),
+    radial-gradient(45% 55% at 40% 100%,#0d1745 0,rgba(13,23,69,0) 60%),
+    radial-gradient(40% 50% at 100% 0%,#0b1338 0,rgba(11,19,56,0) 62%),
+    #15256a}
+.p-sh::before,.p-ep::before{opacity:.5}
+.p-sh::after,.p-ep::after{display:none}
+:root .p-sh .chips span,:root .p-ep .chips span{color:var(--fg);background:rgba(244,241,234,.12);border-color:transparent}
+.p-sh .btn,.p-ep .btn{color:var(--fg);border-color:var(--fg)}
+
+/* About: the corner glow is the site's green, not the Fy! red */
+.about::after{background:radial-gradient(circle,#00b871 0,rgba(0,184,113,0) 68%)}
+
+/* hero phones are a link down to the Fy! section */
+a.fan{display:block;cursor:pointer}
+a.fan:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:12px}
+
+/* hero phones a little larger on wide desktops, where there is room above them */
+@media (min-width:1200px){.fan{max-width:530px}}
+
+/* links to the work section land with the coloured panel flush under the header, none of the section above showing */
+#work{scroll-margin-top:63px}
+
+/* contact buttons: a clear keyline at rest, so they read as buttons before you hover */
+.cpw{border-color:color-mix(in srgb,var(--fg) 85%,transparent)}
+
+/* LinkedIn icon turns green with the rest of its button on hover */
+.glinks .cpw:hover svg.li,.glinks .cpw.done svg.li{fill:var(--accent)}
+.glinks svg.li{transition:fill .15s}
+
+/* on desktop the front phone sits higher than the two behind it */
+@media (min-width:1000px){.fan img:nth-child(3){transform:translateY(-20px)}.fan:hover img:nth-child(3){transform:translateY(-32px)}}
+@media (min-width:1400px){.fan img:nth-child(3){transform:translateY(-36px)}.fan:hover img:nth-child(3){transform:translateY(-50px)}}
+
+/* copy icon a little larger, so it reads at a glance inside the button */
+.glinks .cpw .cp svg{width:1.15rem;height:1.15rem}
+
+/* QA fixes: bigger tap areas for header links and copy buttons */
+.nav a.l{display:inline-flex;align-items:center;min-height:44px}
+.glinks .cpw .cp{padding:.5rem;margin:-.5rem -.5rem -.5rem -.15rem}
+/* QA fix: brand logos no longer push the page sideways on small phones */
+@media (max-width:560px){.bl{grid-template-columns:repeat(3,minmax(0,1fr))}.bl li{min-width:0}}
+
+/* QA fix: the whole height of each contact button is tappable, not just the text */
+.glinks .cpw > a{padding-block:.6rem;margin-block:-.6rem}
+
+/* QA fix: on phones the A and B cards are the same height */
+@media (max-width:999px){.p-fy .vs.trio > .v{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}}
+
+/* phone menu: a burger button opens Work, About and Contact */
+.burger{display:none}
+.mnav{display:none}
+@media (max-width:620px){
+  html.js-nav .nav a.l{display:none}
+  html.js-nav .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;margin:-6px -10px -6px 0;background:none;border:0;padding:0;cursor:pointer;color:var(--fg);flex:none}
+  .burger span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .burger:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:8px}
+  html.js-nav .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.28);
+    padding:.4rem max(20px,env(safe-area-inset-right,0px)) .9rem max(20px,env(safe-area-inset-left,0px))}
+  html.js-nav .mnav[hidden]{display:none}
+  .mnav a{display:flex;align-items:center;min-height:52px;font-family:var(--display);font-size:1.5rem;letter-spacing:-.01em;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+  .mnav a:last-child{border-bottom:0}
+  .mnav a[aria-current="page"]{color:var(--accent)}
+}
+
+/* footer name at the smaller size on every page */
+.ft-mark{font-size:clamp(.9rem,1.7vw,1.3rem)}
+.ft .fine{margin-top:clamp(.2rem,.375vw,.3rem)}
+
+/* the smaller footer name keeps a full-size tap area */
+.ft-mark{display:inline-block;padding-block:.9rem;margin-block:-.9rem}
+
+/* once answered, the "Pick A or B" line goes and the explanation takes its place */
+.p-fy .answered .prompt{display:none}
+.p-fy .answered .qbox .reveal{margin-top:.9rem}
+
+/* footer: half the previous space between the name and the copyright line, the same on every page */
+.ft .fine{margin-top:.3rem;padding-top:1.2rem}
+
+/* fix: Shopify and eporta buttons keep their label readable on hover (dark text on the light fill) */
+.p-sh .btn:hover,.p-ep .btn:hover,.p-sh .btn:focus-visible,.p-ep .btn:focus-visible{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
+/* More work tags: a keyline, so they read as pills now the section behind them is the same flat tone */
+.more .tags span{background:transparent;border:1px solid color-mix(in srgb,var(--fg) 34%,transparent)}
+
+/* More work cards: the link sits on its own line, at the same height on every card */
+.m-grid article{display:flex;flex-direction:column}
+.m-grid article > p{margin-bottom:.9rem}
+.m-grid article > .mcs{margin-top:auto;align-self:flex-start;font-size:.875rem;min-height:24px;display:inline-flex;align-items:center}
+
+/* More work links: only the words underline on hover, and the arrow slides a few pixels */
+.m-grid .mcs:hover{text-decoration:none}
+.m-grid .mcs:hover span,.m-grid .mcs:focus-visible span{text-decoration:underline;text-underline-offset:.2em}
+.m-grid .mcs i{font-style:normal;display:inline-block;margin-left:.35em;transition:transform .2s ease}
+.m-grid .mcs:hover i,.m-grid .mcs:focus-visible i{transform:translateX(4px)}
+
+/* button arrows stay still; only the text-style card links nudge their arrow */
+.ar{font-style:normal;display:inline-block;margin-left:.35em;transition:transform .2s ease}
+.btn .ar{margin-left:0}
+
+/* View 2 more: green on hover, like the contact buttons */
+.t-morebtn{transition:border-color .15s,color .15s}
+.t-morebtn:hover,.t-morebtn:focus-visible{border-color:var(--accent);color:var(--accent)}
+
+/* header name a size up, so the thin strokes of the serif hold at this scale */
+.nav .mark{font-size:1.6rem;line-height:1}
+@media (max-width:620px){.nav .mark{font-size:1.45rem}}
+
+/* header stays its original height: link tap areas overlap the padding instead of adding to it */
+.nav a.l{margin-block:-6px}
+.nav .mark{white-space:nowrap}
+@media (max-width:350px){.nav .mark{font-size:1.2rem}}
+
+/* very small phones (320px): tighter header and contact buttons so nothing pushes the page sideways */
+@media (max-width:350px){.nav .wrap{gap:.7rem}.glinks .cpw{font-size:.8125rem;max-width:100%}.glinks .cpw .cp{display:none}}
+
+.nav .mark{padding-block:.65rem;margin-block:-.65rem}
+</style>
+</head>
+<body>
 <header class="nav">
   <div class="wrap">
     <a class="mark" href="#top">Vince Hudson<i>.</i></a>
-    <a class="l opt" href="#work">Work</a>
-    <a class="l opt" href="#about">About</a>
+        <a class="l opt" href="work/">Work</a>
+    <a class="l opt" href="about.html">About</a>
     <a class="l" href="contact.html">Contact</a>
-    <a class="cv" href="cv/vince-hudson-cv.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener">CV</a>
+    <a class="cv" href="cv/vince-hudson-cv.pdf" target="_blank" rel="noopener">CV</a>
     <button class="tt" id="tt" type="button" aria-label="Switch between light and dark">◐</button>
   </div>
 </header>
@@ -264,105 +907,133 @@ html{scroll-behavior:smooth}
 <section class="hero">
   <div class="wrap">
     <div>
-    <h1>I design it, build it, then find out if it <span class="g">actually worked.</span></h1>
-    <p class="sub">I'm Vince, a designer in West Sussex, UK, with 21 years in the industry — the last thirteen in product and UX, and before that brand, print and digital. Three of those years as <b>the only designer at Fy!</b>, an art-print and framing business on Shopify, where I covered everything from the Meta ads to the checkout.</p>
+    <h1><span class="ln">Design it.</span><span class="ln">Build it.</span><span class="ln g">Prove it.</span></h1>
+    <p class="sub">I'm Vince, a product designer with 13 years in product, UX and UI. For the last three years I was <b>the only designer at Fy!</b>, covering everything from the Meta ads to the checkout and designing three AI-assisted shopping tools. Since 2025 I've built what I design in code with Claude. Before that Shopify, Zava and Waitrose.</p>
+    <div class="hcta"><a class="p" href="#work">View my selected work<i class="ar dn" aria-hidden="true">↓</i></a><a class="s" href="cv/vince-hudson-cv.pdf" target="_blank" rel="noopener">Download CV</a></div>
     </div>
-    <div class="fan" aria-hidden="true">
-      <img src="img/ph-adv.png" alt="" width="722" height="1310">
-      <img src="img/ph-5.png" alt="" width="722" height="1310">
-      <img src="img/ph-quiz2.png" alt="" width="722" height="1310">
-    </div>
+    <a class="fan" href="#work" aria-label="See the Fy! work">
+      <img src="img/ph-adv.webp" alt="" width="722" height="1310">
+      <img src="img/ph-quiz2.webp" alt="" width="722" height="1310">
+      <img src="img/ph-pdp2.webp" alt="" width="722" height="1310">
+    </a>
   </div>
 </section>
 
-<section class="does">
+<section class="statband" aria-label="Career in numbers">
   <div class="wrap">
-    <p class="lab">What I work on</p>
-    <div class="grid">
-      <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="12" r="2.2"/><path d="M8.2 12h7.2"/><path d="M12.8 8.6 16.2 12l-3.4 3.4"/><rect x="18" y="6.5" width="3.5" height="11" rx="1.2"/></svg><h3>New products, end to end</h3><p>From the first research through to the thing being live and used. Three AI-assisted tools and a 0→1 builder in the last two years.</p></div>
-      <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="8" height="16" rx="1.6"/><rect x="13.5" y="4" width="8" height="16" rx="1.6"/><path d="M15.6 12.3l1.7 1.7 3.1-3.5"/></svg><h3>Conversion and experimentation</h3><p>Hypothesis, design, live A/B test, read the result, go again. Most of what I ship has a number attached to it.</p></div>
-      <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.4" height="7.4" rx="1.5"/><rect x="13.6" y="3" width="7.4" height="7.4" rx="1.5"/><rect x="3" y="13.6" width="7.4" height="7.4" rx="1.5"/><circle cx="17.3" cy="17.3" r="3.7"/></svg><h3>Design systems</h3><p>One component library that carried two brands through an acquisition, matched to engineering's Storybook.</p></div>
-      <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8 4.6 12l4 4"/><path d="M15.4 8l4 4-4 4"/><path d="M13.2 5.4 10.8 18.6"/></svg><h3>Designing in code</h3><p>Designed in Figma, built and QA'd in Claude Code on a Shopify preview, shipped with engineering.</p></div>
-    </div>
+    <dl class="stats">
+      <div><dt data-n="21">21</dt><dd>years in design</dd></div>
+      <div><dt data-n="9">9</dt><dd>years contracting</dd></div>
+      <div><dt data-n="13">13</dt><dd>companies, client-side</dd></div>
+      <div><dt data-n="7">7</dt><dd>agencies on top of that</dd></div>
+      <div><dt data-n="5">5</dt><dd>start-ups, one of them my own</dd></div>
+      <div><dt data-n="3">3</dt><dd>AI-assisted tools shipped</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- FY! — latest work, led by the test -->
-<section class="feature" id="work">
+<section class="feature pan p-fy" id="work">
   <div class="wrap">
-    <p class="sec-lab">Latest work</p>
-    <div class="f-head">
-      <h2>Fy!</h2>
-      <p>Three years as the only product designer on a global art-print and framing business. Ad creative through to checkout, across UK, EU and US storefronts.</p>
+    <p class="sec-lab">Selected work · 1 of 3</p>
+    <div class="pres">
+      <h2 class="pco">Fy!</h2>
+      <p class="pbig">43<i>→</i>55%</p>
+      <p class="plab">of orders framed, after five tested iterations of the product page</p>
     </div>
 
     <div id="testwrap">
-      <div class="eyes" id="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></div>
-      <h3 class="t-q">Here are two Fy! product pages. One of them won.</h3>
-      <p class="why">Both are real and both ran on live traffic. We were trying to get more people to buy a frame with their print.</p>
-      <p class="prompt">Which one won? <span>Tap a version to find out.</span></p>
-
-      <div class="vs" id="vs">
+      <div class="vs trio" id="vs">
+        <div class="trio-c">
+          <p>Three years as the only product designer on a global art-print and framing business. Ad creative through to checkout, across UK, EU and US storefronts.</p>
+          <div class="chips">
+            <span>+13% average order value</span><span>+10% add-to-cart</span><span>43→55% framed</span><span>3 AI-assisted tools</span><span>One library, two brands</span>
+          </div>
+          <a class="btn" href="work/fy.html">See the Fy! case study<i class="ar" aria-hidden="true">→</i></a>
+          <div class="qbox">
+          <h3 class="t-q">Here are two Fy! product pages. One of them won.</h3>
+          <p class="why">Both are real and both ran on live traffic. The aim was to upsell: get more customers to buy a frame with their print.</p>
+          <p class="prompt">Which one won? <span>Pick A or B<i class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></p>
+          <p class="reveal">The problem was never that customers lacked options. It was that choosing felt like work. <b>Every round after this made choosing easier, not bigger.</b></p>
+          </div>
+        </div>
         <button class="v" data-k="a" type="button">
           <span class="tag">A</span>
-          <span class="ph"><img src="img/ph-a.png" alt="Fy! product page with every size in a grid and seven frame finishes" width="1058" height="1919"></span>
+          <span class="ph"><img src="img/ph-a.webp" alt="Fy! product page with every size in a grid and seven frame finishes" width="1058" height="1919"></span>
           <span class="t">
             <h4>More to choose from</h4>
             <p>Seven finishes, borders, mounts, every size at once.</p>
             <span class="pick">Pick A</span>
-            <span class="verdict"><b>Lost.</b> Framed share didn't move at all. A year of adding options changed nothing.</span>
+            <span class="verdict"><b>Lost.</b>
+              <span class="res"><span class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>Framed share didn't move</span><span class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>No extra customers bought a frame</span></span>
+            </span>
           </span>
         </button>
         <button class="v" data-k="b" type="button">
           <span class="tag">B</span>
-          <span class="ph"><img src="img/ph-b.png" alt="Fy! product page with size, frame and border collapsed into pickers" width="1058" height="1919"></span>
+          <span class="ph"><img src="img/ph-b.webp" alt="Fy! product page with size, frame and border collapsed into pickers" width="1058" height="1919"></span>
           <span class="t">
             <h4>Less to choose from</h4>
             <p>Same options, collapsed into pickers you open on demand.</p>
             <span class="pick">Pick B</span>
             <span class="verdict"><b>Won.</b>
-              <span class="nums"><span>Add-to-cart → purchase +17.5%</span><span>Orders per user +15%</span></span>
+              <span class="res"><span class="yes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Add-to-cart → purchase +17.5%</span><span class="yes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Orders per user +15%</span><span class="yes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Framed conversion +20%</span></span>
             </span>
           </span>
         </button>
       </div>
-
-      <p class="reveal">The problem was never that people lacked options — it was that choosing felt like work. <b>That's most of my job:</b> have an opinion, ship it, and let the traffic settle the argument.</p>
     </div>
-
-    <div class="f-strip">
-      <img src="img/tile-pdp.jpg" alt="The 2023 and 2026 Fy! product pages" loading="lazy" width="1600" height="1200">
-      <img src="img/tile-ai.jpg" alt="Art Advisor and Style Quiz screens" loading="lazy" width="1600" height="1200">
-      <img src="img/tile-wall.jpg" alt="The Gallery Wall Builder interface" loading="lazy" width="1600" height="1200">
-    </div>
-
-    <div class="f-cta">
-      <div class="chips">
-        <span>+13% order value</span><span>+10% add-to-cart</span><span>43→55% framed</span><span>3 AI-assisted tools</span><span>One library, two brands</span>
-      </div>
-      <a class="btn" href="work/fy.html">See the Fy! case study →</a>
-    </div>
+    <h3 class="tl-h">How it got there: five rounds on the product page, 2023 to 2026, fitted around everything else</h3>
+    <ol class="tline" aria-label="Five iterations of the Fy! product page">
+      <li><b>Stuck</b><span class="st">framed share</span><span class="yr">2023 · Inherited</span><span class="d">A grid of sizes, four swatches, no guidance.</span></li>
+      <li><b>Flat</b><span class="st">framed share</span><span class="yr">2024–25 · More range</span><span class="d">New colours sold. Framed share didn't move.</span></li>
+      <li><b>+15%</b><span class="st">orders per user</span><span class="yr">Aug 2025 · Collapse it</span><span class="d">Pickers instead of grids.</span></li>
+      <li><b>+25%</b><span class="st">orders per user</span><span class="yr">Mar 2026 · Guide it</span><span class="d">From the related-art strip tested alongside.</span></li>
+      <li><b>+13%</b><span class="st">order value</span><span class="yr">2026 · Steer it</span><span class="d">Every option given a reason to choose it.</span></li>
+    </ol>
   </div>
 </section>
 
 <!-- SHOPIFY -->
-<section class="feature alt">
+<section class="feature pan p-sh">
   <div class="wrap">
-    <div class="f-head">
-      <h2>Shopify</h2>
-      <p>Design lead across four teams on Shopify Collective — two native B2B apps that let Shopify stores source and sell each other's products. Concept to launch, built in Polaris.</p>
+    <p class="sec-lab">Selected work · 2 of 3</p>
+    <div class="pres">
+      <h2 class="pco">Shopify</h2>
+      <p class="pbig">0<i>→</i>1</p>
+      <p class="plab">two native B2B apps, concept to launch across four teams</p>
     </div>
-
-    <div class="f-strip two">
-      <img src="img/old-collective-lp.jpg" alt="The Shopify Collective landing page" loading="lazy" width="588" height="517">
-      <img src="img/old-collective-pg.jpg" alt="The Shopify Collective product marketing page" loading="lazy" width="588" height="517">
-    </div>
-
-    <div class="f-cta">
-      <div class="chips">
-        <span>0→1</span><span>Four teams</span><span>Launched July 2023</span><span>Polaris</span>
+    <div class="trio">
+      <span class="trio-a swap" tabindex="0"><img class="sq" src="img/collective-top-sq.jpg" alt="The Shopify Collective landing page: Curate products to sell with brands you love" loading="lazy" width="1200" height="1200"><img class="sq h" src="img/collective-quote-sq.jpg" alt="Further down the same page: a quote from Drake Related about using Collective" loading="lazy" width="1200" height="1200"><img class="tall" src="img/collective-top-45.jpg" alt="The Shopify Collective landing page: Curate products to sell with brands you love" loading="lazy" width="1200" height="1500"><img class="tall h" src="img/collective-quote-45.jpg" alt="Further down the same page: a quote from Drake Related about using Collective" loading="lazy" width="1200" height="1500"></span>
+      <div class="trio-c">
+        <p>Design lead across four teams on Shopify Collective — two native B2B apps that let Shopify stores source and sell each other's products. Concept to launch, built in Polaris, Shopify's design system. <a href="https://drakerelated.com/rooms/pool" target="_blank" rel="noopener">Drake Related</a> uses Shopify Collective to discover, source and sell products from Shopify brands without managing, storing or shipping them.</p>
+        <div class="chips">
+          <span>0→1</span><span>Four teams</span><span>Polaris design system</span>
+        </div>
+        <a class="btn" href="work/shopify.html">See the Shopify case study<i class="ar" aria-hidden="true">→</i></a>
       </div>
-      <a class="btn" href="work/shopify.html">See the Shopify case study →</a>
+      <video class="trio-b" src="img/collective-drake-s.mp4" poster="img/collective-drake.jpg" data-auto muted loop playsinline preload="none" width="720" height="1280" aria-label="Billboards in Toronto for the Drake Related launch on Shopify Collective"></video>
+    </div>
+  </div>
+</section>
+
+<!-- EPORTA -->
+<section class="feature pan p-ep">
+  <div class="wrap">
+    <p class="sec-lab">Selected work · 3 of 3</p>
+    <div class="pres">
+      <h2 class="pco">eporta</h2>
+      <p class="pbig">~3×</p>
+      <p class="plab">more quotes sent through the platform each week, four weeks into the rollout</p>
+    </div>
+    <div class="duo">
+      <div class="trio-c">
+        <p>Quoting and messaging on Europe's largest B2B interiors platform. Suppliers were quoting by email because it was quicker than using the product, so I moved quoting into the conversation with the customer, where it started. Shopify acquired eporta that year and I went with the team.</p>
+        <div class="chips">
+          <span>~3× more quotes a week</span><span>Phased rollout</span><span>12 suppliers interviewed</span>
+        </div>
+        <a class="btn" href="work/eporta.html">See the eporta case study<i class="ar" aria-hidden="true">→</i></a>
+      </div>
+      <video src="img/eporta-film.mp4" poster="img/eporta-film.jpg" data-auto muted loop playsinline preload="none" width="1280" height="720" aria-label="A supplier raising a quote beside the conversation and sending it"></video>
     </div>
   </div>
 </section>
@@ -370,31 +1041,22 @@ html{scroll-behavior:smooth}
 <!-- EXPLORE MORE -->
 <section class="more" id="archive">
   <div class="wrap">
-    <p class="sec-lab">Explore more work</p>
+    <h2 class="sec-lab">Explore more work</h2>
     <div class="m-grid">
-      <article><div class="im"><img src="img/old-zava.jpg" alt="Zava / DrEd checkout on a phone" loading="lazy"></div>
-        <h3>Zava · Superdrug Online Doctor</h3><div class="tags"><span>Product</span><span>UX</span><span>Healthcare</span></div>
-        <p>Mobile-first medical questionnaires across six European markets, where a badly worded question loses the patient before they get care. Three separate engagements.</p></article>
+      <article><div class="im"><a href="work/zava.html" tabindex="-1" aria-hidden="true"></a><img src="img/old-zava.jpg" alt="Zava / DrEd checkout on a phone" loading="lazy"><img class="h" src="img/zava-final.jpg" alt="The Zava product page on a phone and a laptop" loading="lazy"></div>
+        <h3><a href="work/zava.html">Zava · Superdrug Online Doctor</a></h3><div class="tags"><span>Product</span><span>Research</span><span>Healthcare</span></div>
+        <p>Weekly patient interviews, the tests we kept and dropped, and health content rebuilt around how patients think.</p><a class="mcs" href="work/zava.html"><span>Read the case study</span><i aria-hidden="true">→</i></a></article>
 
-      <article><div class="im"><img src="img/old-waitrose.jpg" alt="Waitrose in-store help desk screen" loading="lazy"></div>
-        <h3>Waitrose</h3><div class="tags"><span>UX</span><span>Retail</span><span>Print</span></div>
-        <p>Personalisation and A/B testing across the purchase journeys, plus the in-store help-desk iPad UI, rolled out nationally after four test stores.</p></article>
+      <article><div class="im"><a href="work/waitrose.html" tabindex="-1" aria-hidden="true"></a><img src="img/old-waitrose.jpg" alt="Waitrose in-store help desk screen" loading="lazy"><img class="h" src="img/waitrose-glp.jpg" alt="The Waitrose grocery landing page" loading="lazy"></div>
+        <h3><a href="work/waitrose.html">Waitrose</a></h3><div class="tags"><span>UX</span><span>Retail</span><span>Testing</span></div>
+        <p>A/B testing and personalisation on the grocery page: +12% contribution to order value, carousel use more than tripled.</p><a class="mcs" href="work/waitrose.html"><span>Read the case study</span><i aria-hidden="true">→</i></a></article>
 
-      <article><div class="im"><img src="img/old-weswap.jpg" alt="WeSwap app on a phone" loading="lazy"></div>
-        <h3>WeSwap</h3><div class="tags"><span>Product</span><span>Fintech</span><span>Brand</span></div>
-        <p>Rebrand rolled out across the product with the Head of Product. Three engagements, sat with the developers.</p></article>
+      <article><div class="im"><a href="work/weswap.html" tabindex="-1" aria-hidden="true"></a><img src="img/old-weswap.jpg" alt="WeSwap app on a phone" loading="lazy"><img class="h" src="img/weswap-hp.jpg" alt="The redesigned WeSwap homepage" loading="lazy"></div>
+        <h3><a href="work/weswap.html">WeSwap</a></h3><div class="tags"><span>Product</span><span>Fintech</span><span>Brand</span></div>
+        <p>A new brand rolled out across the website, card, emails and help centre, working with the Head of Product.</p><a class="mcs" href="work/weswap.html"><span>See the project</span><i aria-hidden="true">→</i></a></article>
 
-      <article><div class="im"><img src="img/old-regus.jpg" alt="MyRegus on a tablet" loading="lazy"></div>
-        <h3>Regus</h3><div class="tags"><span>Digital</span><span>Brand</span><span>Print</span></div>
-        <p>Print and digital collateral for the global workspace business, across several markets.</p></article>
 
-      <article><div class="im ph"><span>eporta</span></div>
-        <h3>eporta</h3><div class="tags"><span>Product</span><span>B2B</span><span>UX</span></div>
-        <p>Quoting and messaging for Europe's largest B2B interiors platform — quote requests, revisions, delivery and customisation. Shopify acquired them that year and I went with the team.</p></article>
 
-      <article><div class="im ph"><span>Nom Nosh</span></div>
-        <h3>Nom Nosh</h3><div class="tags"><span>Brand</span><span>Packaging</span><span>Ecommerce</span></div>
-        <p>A granola brand my wife and I started in lockdown. I did the brand, packaging, site and photography direction, and ran the Meta advertising.</p></article>
 
     </div>
 
@@ -402,14 +1064,60 @@ html{scroll-behavior:smooth}
   </div>
 </section>
 
+<!-- FY! — latest work, led by the test -->
+<section class="quote">
+  <div class="wrap">
+    <h2 class="sec-lab">What colleagues say</h2>
+    <div class="t-thread">
+      <figure class="t-item">
+        <div class="t-row">
+          <div class="av ph"><img src="img/av-joe.jpg" alt="Joe Rinaldi Johnson" width="96" height="96" loading="lazy"></div>
+          <blockquote>Vince is an outstanding senior product designer who I've worked with in my last 2 roles. He's trustworthy, dependable, produces quality thinking, research and design assets — and slots in easily to any agile team. In both my current and previous roles I've only had excellent feedback from the Product Managers and Engineers who've worked with him. And he's collaborated with team members to produce outstanding, impactful products that have a tangible impact on customers. It's for this reason that the moment a contract opportunity came up at eporta, I contacted him straight away and was lucky he was available. If you have the opportunity to work with Vince, don't pass it up.</blockquote>
+        </div>
+        <figcaption class="t-by"><a href="https://www.linkedin.com/in/joerinaldijohnson/" target="_blank" rel="noopener"><b>Joe Rinaldi Johnson</b></a> · Senior Staff Product Manager, Shopify<span class="t-ctx">We worked together at Zava, eporta and Shopify</span></figcaption>
+      </figure>
+      <figure class="t-item r">
+        <div class="t-row">
+          <div class="av ph"><img src="img/av-josh.jpg" alt="Joshua Kaufman" width="96" height="96" loading="lazy"></div>
+          <blockquote>Vince is a hardworking, thoughtful, and extremely versatile designer. While at Zava, I've watched him run design workshops, perform UX research, and produce design work — all with a keen sense of quality and constantly striving to bridge business and user goals. As a contractor at Zava, Vince regularly moved between teams, and each time he did so with grace and enthusiasm. I would work with him again in a second.</blockquote>
+        </div>
+        <figcaption class="t-by"><a href="https://www.linkedin.com/in/joshuakaufman/" target="_blank" rel="noopener"><b>Joshua Kaufman</b></a> · UX Design Manager, Zava</figcaption>
+      </figure>
+      <figure class="t-item">
+        <div class="t-row">
+          <div class="av ph"><img src="img/av-holly.jpg" alt="Holly Kilner" width="96" height="96" loading="lazy"></div>
+          <blockquote>Vince worked on a wide range of projects for me. I was consistently impressed by Vince's combination of genuine creativity and excellent attention to detail. He is extremely calm under pressure, great fun to work with and always takes the time to think wider than the brief and add value with additional ideas.</blockquote>
+        </div>
+        <figcaption class="t-by"><a href="https://www.linkedin.com/in/hollykilner/" target="_blank" rel="noopener"><b>Holly Kilner</b></a> · Marketing Manager</figcaption>
+      </figure>
+      <figure class="t-item t-x r" hidden>
+        <div class="t-row">
+          <div class="av ph"><img src="img/av-neal.jpg" alt="Neal Stanborough" width="96" height="96" loading="lazy"></div>
+          <blockquote>Vince is a dedicated and talented Designer. His work varied dramatically from project to project but he'd always be able to meet demanding deadlines, delivering work of the highest quality. On top of his passion for design, he is a thoughtful and dependable member of any team, bringing a friendly face to work with him every day.</blockquote>
+        </div>
+        <figcaption class="t-by"><a href="https://www.linkedin.com/in/neal-stanborough-58392025/" target="_blank" rel="noopener"><b>Neal Stanborough</b></a> · Sales &amp; Marketing Manager</figcaption>
+      </figure>
+      <figure class="t-item t-x" hidden>
+        <div class="t-row">
+          <div class="av ph"><img src="img/av-emma.jpg" alt="Emma Harrison" width="96" height="96" loading="lazy"></div>
+          <blockquote>Vince created several pieces of work for me and I was extremely satisfied with all of them. My client group is particular and niche and Vince understood this completely but still managed to offer me creative and innovative solutions. I strongly recommend Vince.</blockquote>
+        </div>
+        <figcaption class="t-by"><a href="https://www.linkedin.com/in/emma-harrison-91710814/" target="_blank" rel="noopener"><b>Emma Harrison</b></a> · Development Manager</figcaption>
+      </figure>
+    </div>
+    <button class="t-morebtn" id="tMore" type="button" aria-expanded="false">View 2 more</button>
+  </div>
+</section>
+
 <section class="about" id="about">
   <div class="wrap">
-    <p class="sec-lab">About me</p>
+    <h2 class="sec-lab">About me</h2>
+    <img class="a-port" src="img/vince.jpg" alt="Vince Hudson" width="560" height="560" loading="lazy">
     <div class="a-grid">
       <div>
-        <p class="big">I'm a designer with 21 years in the industry — the last thirteen in product and UX, and before that brand, print and digital.</p>
-        <p>Agency and in-house, startups through to large corporations, across ecommerce, healthcare, finance, retail, architecture and education. Most of my work has been on the pages where a business makes its money, which is where design stops being a matter of taste and starts having a number attached.</p>
-        <p>I like solving problems rather than decorating them. Brainstorming, sketching, wireframing, prototyping when it earns its place, then testing it properly — and since 2025, building it in code myself rather than waiting for a sprint.</p>
+        <p class="big">I'm a designer with 21 years in the industry — the last thirteen in product, UX and UI, and before that brand, print and digital.</p>
+        <p>Agency and in-house, startups through to large corporations, across ecommerce, healthcare, finance, retail, architecture and education. Most of it has been ecommerce — product pages, checkout, landing pages, email.</p>
+        <p>I like solving the problem first, then making it look and feel right. Brainstorming, sketching, wireframing, prototyping, then testing it properly — and since 2025, building it in code myself with AI and shipping it with engineering.</p>
       </div>
       <div class="edu">
         <h3>Education</h3>
@@ -421,93 +1129,92 @@ html{scroll-behavior:smooth}
         </ul>
       </div>
     </div>
+    <div class="won">
+      <h3>What I work on</h3>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="12" r="2.2"/><path d="M8.2 12h7.2"/><path d="M12.8 8.6 16.2 12l-3.4 3.4"/><rect x="18" y="6.5" width="3.5" height="11" rx="1.2"/></svg><span><b>New products, end to end.</b> From the first research through to the thing being live and used. Three AI-assisted tools and a 0→1 builder in the last two years.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="8" height="16" rx="1.6"/><rect x="13.5" y="4" width="8" height="16" rx="1.6"/><path d="M15.6 12.3l1.7 1.7 3.1-3.5"/></svg><span><b>Conversion and experimentation.</b> Hypothesis, design, live A/B test, read the result, go again. Most of what I ship has a number attached to it.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.4" height="7.4" rx="1.5"/><rect x="13.6" y="3" width="7.4" height="7.4" rx="1.5"/><rect x="3" y="13.6" width="7.4" height="7.4" rx="1.5"/><circle cx="17.3" cy="17.3" r="3.7"/></svg><span><b>Design systems.</b> One component library that carried two brands through an acquisition, matched to engineering's Storybook.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8 4.6 12l4 4"/><path d="M15.4 8l4 4-4 4"/><path d="M13.2 5.4 10.8 18.6"/></svg><span><b>Designing in code.</b> Designed in Figma, built and QA'd in Claude Code on a Shopify preview, shipped with engineering.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
+<!-- include:experience -->
 <section class="exp">
   <div class="wrap">
-    <p class="sec-lab">Experience</p>
+    <h2 class="sec-lab">Experience</h2>
     <ol class="xp">
       <li><span class="y">2023–2026</span><b>Lead Product Designer</b><span class="co">Fy! · sole designer</span></li>
       <li><span class="y">2021–2023</span><b>Senior Product Designer</b><span class="co">Shopify</span></li>
-      <li><span class="y">2021</span><b>Senior Product Designer, contract</b><span class="co">eporta</span></li>
       <li><span class="y">2020–2022</span><b>Co-founder</b><span class="co">Nom Nosh</span></li>
-      <li><span class="y">2016–2019</span><b>UX &amp; UI Consultant</b><span class="co">Zava · Superdrug Online Doctor</span></li>
-      <li><span class="y">2013–2016</span><b>Senior Designer, contract</b><span class="co">Waitrose</span></li>
-      <li><span class="y">2012–2021</span><b>Freelance Designer</b><span class="co">Vince Hudson Design Ltd</span></li>
+      <li><span class="y">2012–2021</span><b>Freelance Designer</b><span class="co">Independent</span></li>
+      <li class="xsub"><span class="y">2021</span><b>Senior Product Designer, contract</b><span class="co">eporta</span></li>
+      <li class="xsub"><span class="y">2016–2019</span><b>UX &amp; UI Consultant</b><span class="co">Zava · Superdrug Online Doctor</span></li>
+      <li class="xsub"><span class="y">2013–2016</span><b>Senior Designer, contract</b><span class="co">Waitrose</span></li>
       <li><span class="y">2010–2012</span><b>Brand &amp; Digital Designer</b><span class="co">ic design</span></li>
       <li><span class="y">2008–2010</span><b>Graphic Designer</b><span class="co">The University of Law</span></li>
       <li><span class="y">2005–2008</span><b>Graphic Designer</b><span class="co">Network Data</span></li>
     </ol>
   </div>
 </section>
-
-<section class="quote">
-  <div class="wrap">
-    <p class="sec-lab">What people say</p>
-    <div class="t-grid">
-      <blockquote>
-        <p>&ldquo;Vince is an outstanding senior product designer who I've worked with in my last 2 roles. He's trustworthy, dependable, produces quality thinking, research and design assets — and slots in easily to any agile team. In both my current and previous roles I've only had excellent feedback from the Product Managers and Engineers who've worked with him. The moment a contract opportunity came up at eporta, I contacted him straight away.&rdquo;</p>
-        <footer><b>Joe Rinaldi Johnson</b><span>Senior Product Lead, Shopify</span></footer>
-      </blockquote>
-      <blockquote>
-        <p>&ldquo;Vince is a hardworking, thoughtful, and extremely versatile designer. While at Zava, I've watched him run design workshops, perform UX research, and produce design work — all with a keen sense of quality and constantly striving to bridge business and user goals. As a contractor at Zava, Vince regularly moved between teams, and each time he did so with grace and enthusiasm. I would work with him again in a second.&rdquo;</p>
-        <footer><b>Joshua Kaufman</b><span>UX Design Manager, Zava</span></footer>
-      </blockquote>
-      <blockquote>
-        <p>&ldquo;Vince worked on a wide range of print and online projects for me, including flyers, brochures, advertising and web graphics. I was consistently impressed by Vince's combination of genuine creativity and excellent attention to detail. He is extremely calm under pressure, great fun to work with and always takes the time to think wider than the brief and add value with additional ideas.&rdquo;</p>
-        <footer><b>Holly Kilner</b><span>Marketing Manager</span></footer>
-      </blockquote>
-      <blockquote>
-        <p>&ldquo;Vince is a dedicated and talented Graphic Designer. His work varied dramatically from project to project but he'd always be able to meet demanding deadlines, delivering work of the highest quality. On top of his passion for design, he is a thoughtful and dependable member of any team.&rdquo;</p>
-        <footer><b>Neal Stanborough</b><span>Sales &amp; Marketing Manager</span></footer>
-      </blockquote>
-      <blockquote>
-        <p>&ldquo;Vince created several pieces of work for me including designs for event invitations, graphics for a newsletter and a bespoke logo and I was extremely satisfied with all of them. My client group is particular and niche and Vince understood this completely but still managed to offer me creative and innovative solutions. I strongly recommend Vince.&rdquo;</p>
-        <footer><b>Emma Harrison</b><span>Development Manager</span></footer>
-      </blockquote>
-    </div>
-  </div>
-</section>
+<!-- /include:experience -->
 
 <section class="brands">
   <div class="wrap">
-    <p class="sec-lab">Brands I've worked with</p>
+    <h2 class="sec-lab">Brands I've worked with</h2>
     <ul class="bl">
-      <li>Shopify</li><li>Fy!</li><li>Trouva</li><li>eporta</li><li>Waitrose</li><li>Zava</li>
-      <li>Superdrug</li><li>WeSwap</li><li>Intel</li><li>McAfee</li><li>Pfizer</li><li>Roche</li>
-      <li>Merck</li><li>Novartis</li><li>Regus</li><li>The University of Law</li>
+      <li><span class="lg" role="img" aria-label="Fy!" style="--l:url(img/logos/fy.svg);height:30px;width:62px"></span></li>
+      <li><span class="lg" role="img" aria-label="Trouva" style="--l:url(img/logos/trouva.svg);height:19px;width:92px"></span></li>
+      <li><span class="lg" role="img" aria-label="Shopify" style="--l:url(img/logos/shopify.svg);height:26px;width:92px"></span></li>
+      <li><span class="lg" role="img" aria-label="eporta" style="--l:url(img/logos/eporta.svg);height:23px;width:85px"></span></li>
+      <li><span class="lg" role="img" aria-label="Zava" style="--l:url(img/logos/zava.svg);height:20px;width:100px"></span></li>
+      <li><span class="lg" role="img" aria-label="Superdrug" style="--l:url(img/logos/superdrug.svg);height:25px;width:113px"></span></li>
+      <li><span class="lg" role="img" aria-label="Waitrose" style="--l:url(img/logos/waitrose.svg);height:21px;width:101px"></span></li>
+      <li><span class="lg" role="img" aria-label="WeSwap" style="--l:url(img/logos/weswap.svg);height:20px;width:105px"></span></li>
+      <li><span class="lg" role="img" aria-label="Intel" style="--l:url(img/logos/intel.svg);height:25px;width:60px"></span></li>
+      <li><span class="lg" role="img" aria-label="McAfee" style="--l:url(img/logos/mcafee.svg);height:20px;width:102px"></span></li>
+      <li><span class="lg" role="img" aria-label="Pfizer" style="--l:url(img/logos/pfizer.svg);height:29px;width:71px"></span></li>
+      <li><span class="lg" role="img" aria-label="Roche" style="--l:url(img/logos/roche.svg);height:34px;width:65px"></span></li>
     </ul>
   </div>
 </section>
 
 <section class="end" id="contact">
   <div class="wrap">
-    <h2>Looking for the <span class="g">next one.</span></h2>
-    <p>Lead or senior product design, perm or contract, remote from West Sussex, UK. Ideally somewhere building something new and willing to measure whether it worked.</p>
-    <div class="links">
-      <button type="button" id="copyMail" data-mail="vincelhudson@gmail.com">vincelhudson@gmail.com</button>
-      <a href="https://www.linkedin.com/in/vincehudson" target="_blank" rel="noopener">LinkedIn</a>
+    <h2>On the lookout for <span class="g">my next role.</span></h2>
+    <p><b class="av-now" style="color:var(--accent)">Available now.</b> Lead or senior product design, perm or contract,&nbsp;remote.</p>
+    <div class="glinks">
+      <span class="cpw"><a href="mailto:vincelhudson@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg><span class="cpt"><span class="t1">vincelhudson@gmail.com</span><span class="t2" aria-hidden="true">Copied</span></span></a><button type="button" class="cp" data-copy="vincelhudson@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11.5" height="11.5" rx="2.2"/><path d="M15 6.2V5.5A2 2 0 0 0 13 3.5H5.5A2 2 0 0 0 3.5 5.5V13a2 2 0 0 0 2 2h.7"/></svg></button></span>
+      <span class="cpw"><a href="tel:+447932383321"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2.5 2.5 0 0 1-2.8 2.5C10 19.5 4.5 14 3.5 5.8A2.5 2.5 0 0 1 6 3z"/></svg><span class="cpt"><span class="t1">+44 7932 383321</span><span class="t2" aria-hidden="true">Copied</span></span></a><button type="button" class="cp" data-copy="+44 7932 383321" aria-label="Copy phone number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11.5" height="11.5" rx="2.2"/><path d="M15 6.2V5.5A2 2 0 0 0 13 3.5H5.5A2 2 0 0 0 3.5 5.5V13a2 2 0 0 0 2 2h.7"/></svg></button></span>
+      <span class="cpw"><a href="https://www.linkedin.com/in/vincehudson" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 48 48" aria-hidden="true"><path d="m44.4 0h-40.9c-1.9 0-3.5 1.5-3.5 3.5v41.1c0 1.9 1.6 3.4 3.5 3.4h40.9c1.9 0 3.5-1.5 3.6-3.5v-41c0-2-1.6-3.5-3.6-3.5zm-30.2 40.9h-7.1v-22.9h7.1v22.9zm-3.5-26c-2.3 0-4.1-1.8-4.1-4.1s1.8-4.1 4.1-4.1 4.1 1.8 4.1 4.1c0 2.2-1.8 4.1-4.1 4.1zm30.2 26h-7.1v-11.1c0-2.7 0-6.1-3.7-6.1s-4.3 2.9-4.3 5.9v11.3h-7.1v-22.9h6.8v3.1h0.1c1-1.8 3.3-3.7 6.7-3.7 7.2 0 8.5 4.7 8.5 10.9v12.6z"/></svg><span class="cpt"><span class="t1">linkedin.com/in/vincehudson</span><span class="t2" aria-hidden="true">Copied</span></span></a><button type="button" class="cp" data-copy="linkedin.com/in/vincehudson" aria-label="Copy LinkedIn URL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11.5" height="11.5" rx="2.2"/><path d="M15 6.2V5.5A2 2 0 0 0 13 3.5H5.5A2 2 0 0 0 3.5 5.5V13a2 2 0 0 0 2 2h.7"/></svg></button></span>
+      <a class="o" href="cv/vince-hudson-cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 19.5h16"/></svg>Download CV</a>
     </div>
-    <div class="fine"><span>© 2026 Vince Hudson</span><span>Designed and built in code</span></div>
   </div>
 </section>
+<footer class="ft"><div class="wrap">
+  <div class="ft-top"><a class="ft-mark" href="#top">Vince Hudson<i>.</i></a>
+    <nav class="ft-nav" aria-label="Footer"><a href="https://www.linkedin.com/in/vincehudson" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 48 48" aria-hidden="true"><path d="m44.4 0h-40.9c-1.9 0-3.5 1.5-3.5 3.5v41.1c0 1.9 1.6 3.4 3.5 3.4h40.9c1.9 0 3.5-1.5 3.6-3.5v-41c0-2-1.6-3.5-3.6-3.5zm-30.2 40.9h-7.1v-22.9h7.1v22.9zm-3.5-26c-2.3 0-4.1-1.8-4.1-4.1s1.8-4.1 4.1-4.1 4.1 1.8 4.1 4.1c0 2.2-1.8 4.1-4.1 4.1zm30.2 26h-7.1v-11.1c0-2.7 0-6.1-3.7-6.1s-4.3 2.9-4.3 5.9v11.3h-7.1v-22.9h6.8v3.1h0.1c1-1.8 3.3-3.7 6.7-3.7 7.2 0 8.5 4.7 8.5 10.9v12.6z"/></svg>LinkedIn</a></nav></div>
+  <div class="fine"><span>© 2026 Vince Hudson</span><span class="ver"><b>v0.9</b> · updated 16 Dec 2026 · shipped early, always improving with feedback</span><span class="cr"><svg class="bm" viewBox="0 0 32 48" fill="currentColor" aria-hidden="true"><path d="M16 23.059A7.06 7.06 0 0 1 23.06 16H24a8 8 0 1 1 0 16h-.941A7.06 7.06 0 0 1 16 24.941z"/><path d="M0 40a8 8 0 0 1 8-8h8v8a8 8 0 1 1-16 0"/><path d="M16 0v16h8a8 8 0 1 0 0-16z"/><path d="M0 8a8 8 0 0 0 8 8h8V0H8a8 8 0 0 0-8 8"/><path d="M0 24a8 8 0 0 0 8 8h8V16H8a8 8 0 0 0-8 8"/></svg>Designed in Figma</span><span class="cr"><svg class="bm sq" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></svg>Built with Claude Code</span></div>
+</div></footer>
 </main>
 
 <script>
 (function(){
   var root=document.documentElement, tt=document.getElementById('tt');
   function current(){
-    var set=root.getAttribute('data-theme');
+    var set=root.getAttribute('data-vh');
     if(set) return set;
     return 'dark';
   }
-  try{ var saved=localStorage.getItem('vh-theme'); if(saved) root.setAttribute('data-theme',saved); }catch(e){}
+  try{ var saved=localStorage.getItem('vh-theme'); if(saved) root.setAttribute('data-vh',saved); }catch(e){}
   tt.addEventListener('click',function(){
     var n = current()==='dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme',n);
+    root.setAttribute('data-vh',n);
     try{ localStorage.setItem('vh-theme',n); }catch(e){}
   });
+
 
   var tile=document.getElementById('eyes');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -575,13 +1282,19 @@ html{scroll-behavior:smooth}
   }
 
   var vs=document.getElementById('vs'),tw=document.getElementById('testwrap');
-  if(vs) vs.addEventListener('click',function(e){
-    if(tw.classList.contains('answered'))return;
-    if(!e.target.closest('.v'))return;
+  function abAnswer(){
     tw.classList.add('answered');
     vs.querySelectorAll('.v').forEach(function(x){
       x.classList.add(x.getAttribute('data-k')==='b'?'win':'lose');x.disabled=true;
     });
+  }
+  // once someone has picked, the result stays showing here and on the Work page
+  if(vs&&tw){try{if(localStorage.getItem('vh-ab')==='1')abAnswer();}catch(e){}}
+  if(vs) vs.addEventListener('click',function(e){
+    if(tw.classList.contains('answered'))return;
+    if(!e.target.closest('.v'))return;
+    abAnswer();
+    try{localStorage.setItem('vh-ab','1');}catch(err){}
   });
 
   var cm=document.getElementById('copyMail');
@@ -594,4 +1307,146 @@ html{scroll-behavior:smooth}
     else{sel();}
   });
 })();
+
+(function(){
+  var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
+  document.querySelectorAll('.cp').forEach(function(btn){
+    var wrap = btn.closest('.cpw'), label = wrap.querySelector('.cpt'),
+        icon = btn.innerHTML, text = label.textContent, t;
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var done = function(){
+        clearTimeout(t); wrap.classList.add('done');
+        btn.innerHTML = TICK; btn.style.opacity = 1;
+        t = setTimeout(function(){
+          wrap.classList.remove('done');
+          btn.innerHTML = icon; btn.style.opacity = '';
+        }, 1600);
+      };
+      var val = btn.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done, function(){ fallback(val, done); });
+      } else { fallback(val, done); }
+    });
+  });
+  function fallback(val, done){
+    var ta = document.createElement('textarea');
+    ta.value = val; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(err) {}
+    document.body.removeChild(ta);
+  }
+})();
+
+
+(function(){
+  // In-page links glide to their section, so it is obvious
+  // the page scrolled and did not change. Runs for everyone; any scroll, tap or key cancels it.
+  var root = document.documentElement, run = 0;
+  function offsetOf(el){
+    var top = el.getBoundingClientRect().top + window.pageYOffset;
+    var cs = getComputedStyle(el), m = parseFloat(cs.scrollMarginTop) || 0;
+    return Math.max(0, Math.min(top - m, document.body.scrollHeight - window.innerHeight));
+  }
+  function glide(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+  function settle(t){ return Math.sin(Math.PI * t) * (1 - t); }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ run++; }, {passive:true});
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    var el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    var from = window.pageYOffset, to = offsetOf(el), dist = to - from;
+    if (Math.abs(dist) < 2) return;
+    var dur = Math.min(1100, Math.max(600, Math.abs(dist) * 0.9));
+    var tail = 0, over = 0;
+    var max = document.body.scrollHeight - window.innerHeight;
+    var t0 = null, prev = root.style.scrollBehavior, mine = ++run;
+    root.style.scrollBehavior = 'auto';
+    function done(){ root.style.scrollBehavior = prev; }
+    requestAnimationFrame(function step(now){
+      if (mine !== run) { done(); return; }
+      if (t0 === null) t0 = now;
+      var el2 = now - t0, y;
+      if (el2 < dur) y = from + dist * glide(el2 / dur);
+      else y = to + over * settle(Math.min(1, (el2 - dur) / tail)) * 1.9;
+      window.scrollTo(0, Math.max(0, Math.min(max, y)));
+      if (el2 < dur + tail) requestAnimationFrame(step);
+      else { window.scrollTo(0, to); done(); try{ history.replaceState(null, '', id); }catch(err){} }
+    });
+  }, false);
+})();
 </script>
+<script>
+(function(){var b=document.getElementById('tMore');if(!b)return;
+ b.addEventListener('click',function(){
+  var h=document.querySelectorAll('.t-item.t-x'),open=b.getAttribute('aria-expanded')==='true';
+  for(var i=0;i<h.length;i++)h[i].hidden=open;
+  b.setAttribute('aria-expanded',open?'false':'true');
+  b.textContent=open?'View 2 more':'Show fewer';place();});
+ /* on desktop, sit the button in the space under the tall first quote when there is room */
+ function place(){var g=document.querySelector('.t-thread'),j=g&&g.querySelector('.t-item');b.classList.remove('ingap');b.style.marginTop='';
+  if(!g||!j||!window.matchMedia('(min-width:1000px)').matches||b.getAttribute('aria-expanded')==='true')return;
+  var gap=g.getBoundingClientRect().bottom-j.getBoundingClientRect().bottom,h=b.offsetHeight;
+  if(gap>=h+20){b.classList.add('ingap');b.style.marginTop=(-h)+'px';}}
+ place();window.addEventListener('resize',place);window.addEventListener('load',place);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.stats dt[data-n]');
+  if(!els.length||!('IntersectionObserver' in window))return;
+  function run(el){var n=+el.getAttribute('data-n'),t0=null,d=900+n*25;
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(f);}
+    el.textContent='0';requestAnimationFrame(f);}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){
+    if(x.isIntersecting){run(x.target);io.unobserve(x.target);}});},{threshold:.6});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+<script>
+(function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // videos download only when they are about to scroll into view, so the top of the page loads fast
+ document.querySelectorAll('video[data-auto]').forEach(function(v){
+  var always=(v.getAttribute('src')||'').indexOf('collective-drake')>-1,off=false;
+  if(r&&!always){v.controls=true;return;}
+  function go(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  v.muted=true;
+  if(always){v.loop=true;v.style.cursor='pointer';v.title='Click to pause or play';
+    v.addEventListener('click',function(){off=!off;if(off)v.pause();else go();});}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){if(!off)go();}else v.pause();});},{rootMargin:'300px 0px',threshold:0}).observe(v);}
+  else go();
+ });})();
+</script>
+
+<script>
+(function(){
+  // phone menu, built from the header's own links so every page stays in step
+  var nav=document.querySelector('header.nav'),wrap=nav&&nav.querySelector('.wrap');if(!wrap)return;
+  var links=wrap.querySelectorAll('a.l');if(!links.length)return;
+  var btn=document.createElement('button');btn.type='button';btn.className='burger';btn.setAttribute('aria-label','Menu');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','mnav');
+  btn.innerHTML='<span></span><span></span><span></span>';
+  var panel=document.createElement('nav');panel.className='mnav';panel.id='mnav';panel.setAttribute('aria-label','Menu');panel.hidden=true;
+  var here=location.pathname.replace(/index\.html$/,'');
+  for(var i=0;i<links.length;i++){var a=document.createElement('a');a.href=links[i].getAttribute('href');a.textContent=links[i].textContent;
+    if(a.pathname.replace(/index\.html$/,'')===here)a.setAttribute('aria-current','page');panel.appendChild(a);}
+  wrap.appendChild(btn);nav.appendChild(panel);
+  document.documentElement.classList.add('js-nav');
+  function set(open){btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close menu':'Menu');panel.hidden=!open;}
+  btn.addEventListener('click',function(e){e.stopPropagation();set(panel.hidden);});
+  panel.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('click',function(e){if(!panel.hidden&&!nav.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){set(false);btn.focus();}});
+  window.addEventListener('resize',function(){if(window.innerWidth>620&&!panel.hidden)set(false);});
+})();
+</script>
+</body>
+</html>

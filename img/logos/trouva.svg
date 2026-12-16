@@ -1,0 +1,23 @@
+<svg role="img" aria-label="Trouva" viewBox="0 0 97 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0.326721V4.08357H4.93199V19.6636H9.15156V4.08357H14.0836V0.326721H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+<path d="M23.0144 4.08785H20.4388V9.00492H23.0144C24.5487 9.00492 25.6995 8.31437 25.6995 6.54644C25.6995 4.77852 24.5487 4.08785 23.0144 4.08785V4.08785ZM20.4394 12.7624V19.6685H16.2197V0.331635H23.4808C26.6591 0.331635 29.9198 2.18242 29.9198 6.54708C29.9198 9.44754 28.4949 11.2156 26.6043 12.0996L30.7965 19.6685H26.0837L22.6313 12.7624H20.4394Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+<mask id="mask0_7616_46" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="32" y="0" width="15" height="20">
+<path d="M32.2021 6.10352e-05H46.7241V19.9999H32.2021V6.10352e-05Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_7616_46)">
+<path d="M42.5042 11.8511V8.14933C42.5042 5.22117 41.3809 3.75721 39.4628 3.75721C37.5448 3.75721 36.4213 5.22117 36.4213 8.14933V11.8511C36.4213 14.7793 37.5448 16.2434 39.4628 16.2434C41.3809 16.2434 42.5042 14.7793 42.5042 11.8511M46.7241 7.7636V12.2388C46.7241 16.7692 43.8745 20.0012 39.463 20.0012C35.0517 20.0012 32.2021 16.7692 32.2021 12.2388V7.7636C32.2021 3.23335 35.0517 0.0012207 39.463 0.0012207C43.8745 0.0012207 46.7241 3.23335 46.7241 7.7636" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+</g>
+<mask id="mask1_7616_46" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="49" y="0" width="15" height="20">
+<path d="M49.6562 0.331635H63.8495V20H49.6562V0.331635Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask1_7616_46)">
+<path d="M53.8759 10.5526C53.8759 14.4476 54.4787 16.2708 56.7529 16.2708C59.0271 16.2708 59.6299 14.4476 59.6299 10.5526V0.331635H63.8495V12.4863C63.8495 17.0443 61.1641 20.0001 56.7529 20.0001C52.3414 20.0001 49.6562 17.0443 49.6562 12.4863V0.331635H53.8759V10.5526Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+</g>
+<path d="M65.6846 0.330231H70.1232L73.9045 13.4241L77.6856 0.330231H82.1246L76.0965 19.6671H71.7127L65.6846 0.330231Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+<mask id="mask2_7616_46" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="79" y="0" width="18" height="20">
+<path d="M79.8496 0.331635H96.6731V19.6686H79.8496V0.331635Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask2_7616_46)">
+<path d="M90.2334 12.5966L88.2605 5.80099L86.2876 12.5966H90.2334ZM85.3021 16.0787L84.2609 19.67H79.8496L86.0693 0.332977H90.4532L96.6732 19.67H92.2616L91.2205 16.0787H85.3021Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+</g>
+</svg>
