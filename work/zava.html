@@ -176,6 +176,8 @@ html{scroll-behavior:smooth}
 .tests .tag.win{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
 .tests p{margin:0;color:var(--muted);font-size:.95rem;max-width:none}
 .tests p b{color:var(--fg);font-weight:600}
+.ideas{list-style:none;margin:1rem 0 .4rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.ideas li{border:1px solid var(--line);border-radius:999px;padding:.32rem .85rem;font-size:.9rem;color:var(--fg);background:var(--surface);max-width:none;margin:0}
 
 /* serif for logo and titles */
 :root{--display:"DM Serif Display","Playfair Display",Georgia,"Times New Roman",serif}
@@ -350,16 +352,21 @@ h1{letter-spacing:-.03em;line-height:1}
       <section class="sec" id="discovery">
         <h3>Discovery as a habit</h3>
         <p>The team took Teresa Torres' continuous discovery course together over eight weeks. Three of us led it as three amigos, me as the designer with an engineer and the product manager, and our job was to bring the rest of the team along so the ideas and the decisions were theirs too. Our team's outcome was plain: <strong>increase the reorder rate</strong>.</p>
-        <p>We started by each sketching the journey of a returning patient, with no words allowed, then built one shared map from the sketches. The point of drawing separately first is that you find out how differently five people on the same team picture the same patient.</p>
+        <p>I ran a session where we each sketched the journey of a returning patient, no words allowed, then built one shared map from the sketches. The point of drawing separately first is that you find out how differently five people on the same team picture the same patient.</p>
         <div class="ba eq"><figure class="shot"><img src="../img/zava-journey.jpg" alt="Sticky notes with small drawings on a whiteboard, mapping a patient journey" loading="lazy" width="1600" height="1050"><figcaption>Individual sketches of the patient journey.</figcaption></figure><figure class="shot"><img src="../img/zava-wall.jpg" alt="A long wall covered in rows of sticky notes" loading="lazy" width="1600" height="720"><figcaption>The shared map, built from all of them.</figcaption></figure></div>
-        <p>Then weekly interviews. Recruiting patients one at a time was too slow, so we automated it: a short screener on the site, a booking page for the slots, remote sessions recorded with consent, and a voucher sent afterwards. After each interview we wrote a one-page snapshot with a quote, the quick facts, the insights and the opportunities, and pinned them up for the rest of the company.</p>
+        <p>Then weekly interviews. Recruiting patients one at a time was too slow, so we automated it: a short screener on the site, a booking page for the slots, remote sessions recorded with consent that we took turns to run, and a voucher sent afterwards. After each interview we wrote a one-page snapshot with a quote, the quick facts, the insights and the opportunities, and pinned them up for the rest of the company.</p>
         <p>The opportunities went into a tree under the outcome. This is the branch we took forward.</p>
         <figure class="shot"><img src="../img/zava-ost.jpg" alt="Opportunity tree under Increase Reorder Rate, with the branch I still want to find the root cause circled" loading="lazy" width="1600" height="774"><figcaption>The opportunity tree. Patients who stopped reordering had not always stopped needing help; some wanted to find the cause, not keep treating the symptom.</figcaption></figure>
       </section>
 
       <section class="sec" id="assumptions">
         <h3>Testing assumptions, and dropping ideas</h3>
-        <p>The opportunity we chose was <strong>"I still want to find the root cause"</strong>. The team generated ideas against it, dot-voted three, and story-mapped each one to find what had to be true for it to work: a self-assessment, a daily health journal, and access to a psychologist.</p>
+        <p>The opportunity we chose was <strong>"I still want to find the root cause"</strong>. The team generated ideas against it, dot-voted three, and story-mapped each one to find what had to be true for it to work:</p>
+        <ul class="ideas">
+          <li>A self-assessment</li>
+          <li>A daily health journal</li>
+          <li>Access to a psychologist</li>
+        </ul>
         <figure class="shot"><img src="../img/zava-assume.jpg" alt="Three assumption maps plotting assumptions by how important and how unknown they are" loading="lazy" width="1600" height="438"><figcaption>Assumptions for each idea, mapped by how important and how unknown they were. The top right is what you test first.</figcaption></figure>
         <p>Each risky assumption got the cheapest test we could think of. For the health journal it was a survey on the site offering a beta, to see whether anyone wanted it before we built an email. <strong>Almost nobody did, so we dropped it.</strong></p>
         <figure class="shot"><img src="../img/zava-proto.jpg" alt="A mocked-up invitation to a daily health journal, and the short survey behind it" loading="lazy" width="1400" height="803"><figcaption>The whole test for the journal idea: an invitation and three questions.</figcaption></figure>
