@@ -159,9 +159,23 @@ html{scroll-behavior:smooth}
 .shot{margin:1.6rem 0 .8rem}
 .shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
 .shot figcaption{margin-top:.55rem;font-size:.875rem;color:var(--muted)}
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;margin-bottom:1.7rem}
 .ba .shot{margin-bottom:0}
+/* a paired set where both images render at one size */
+.ba.eq .shot img{aspect-ratio:2/1;object-fit:cover;object-position:top;height:auto}
 @media (max-width:700px){.ba{grid-template-columns:1fr}}
+
+/* numbered tests, win/loss at a glance */
+.tests{list-style:none;margin:1.3rem 0 .6rem;padding:0;display:grid;gap:.85rem}
+.tests li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.95rem 1.1rem;max-width:58ch}
+.tests .th{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;margin-bottom:.3rem}
+.tests .th .no{font-family:var(--display);color:var(--faint);font-size:1rem;line-height:1}
+.tests .th .nm{font-weight:600;color:var(--fg);font-size:1rem}
+.tests .tag{margin-left:auto;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;
+  padding:.18rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--faint);white-space:nowrap}
+.tests .tag.win{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.tests p{margin:0;color:var(--muted);font-size:.95rem;max-width:none}
+.tests p b{color:var(--fg);font-weight:600}
 
 /* serif for logo and titles */
 :root{--display:"DM Serif Display","Playfair Display",Georgia,"Times New Roman",serif}
@@ -335,9 +349,9 @@ h1{letter-spacing:-.03em;line-height:1}
 
       <section class="sec" id="discovery">
         <h3>Discovery as a habit</h3>
-        <p>The team took Teresa Torres' continuous discovery course together over eight weeks. Three of us led it as three amigos, me as the designer with an engineer and the product manager, and our job was to bring the rest of the team along so the ideas and the decisions were theirs too. The outcome we were given was plain: <strong>increase the reorder rate</strong>.</p>
+        <p>The team took Teresa Torres' continuous discovery course together over eight weeks. Three of us led it as three amigos, me as the designer with an engineer and the product manager, and our job was to bring the rest of the team along so the ideas and the decisions were theirs too. Our team's outcome was plain: <strong>increase the reorder rate</strong>.</p>
         <p>We started by each sketching the journey of a returning patient, with no words allowed, then built one shared map from the sketches. The point of drawing separately first is that you find out how differently five people on the same team picture the same patient.</p>
-        <div class="ba"><figure class="shot"><img src="../img/zava-journey.jpg" alt="Sticky notes with small drawings on a glass wall, mapping a patient journey" loading="lazy" width="1600" height="1050"><figcaption>Individual sketches of the patient journey.</figcaption></figure><figure class="shot"><img src="../img/zava-wall.jpg" alt="A long wall covered in rows of sticky notes" loading="lazy" width="1600" height="1222"><figcaption>The shared map, built from all of them.</figcaption></figure></div>
+        <div class="ba eq"><figure class="shot"><img src="../img/zava-journey.jpg" alt="Sticky notes with small drawings on a whiteboard, mapping a patient journey" loading="lazy" width="1600" height="1050"><figcaption>Individual sketches of the patient journey.</figcaption></figure><figure class="shot"><img src="../img/zava-wall.jpg" alt="A long wall covered in rows of sticky notes" loading="lazy" width="1600" height="720"><figcaption>The shared map, built from all of them.</figcaption></figure></div>
         <p>Then weekly interviews. Recruiting patients one at a time was too slow, so we automated it: a short screener on the site, a booking page for the slots, remote sessions recorded with consent, and a voucher sent afterwards. After each interview we wrote a one-page snapshot with a quote, the quick facts, the insights and the opportunities, and pinned them up for the rest of the company.</p>
         <p>The opportunities went into a tree under the outcome. This is the branch we took forward.</p>
         <figure class="shot"><img src="../img/zava-ost.jpg" alt="Opportunity tree under Increase Reorder Rate, with the branch I still want to find the root cause circled" loading="lazy" width="1600" height="774"><figcaption>The opportunity tree. Patients who stopped reordering had not always stopped needing help; some wanted to find the cause, not keep treating the symptom.</figcaption></figure>
@@ -355,17 +369,31 @@ h1{letter-spacing:-.03em;line-height:1}
 
       <section class="sec" id="trust">
         <h3>Building trust</h3>
-        <p>Two things came up in interview after interview. Patients wanted to hear from <strong>other people in the same situation</strong>, and they did not believe a wall of five-star reviews.</p>
+        <p>The same need came up in interview after interview: patients wanted to hear from <strong>other people in the same situation</strong>.</p>
         <div class="says">
           <blockquote>"I want to hear experiences from patients with similar circumstances."<cite>Patient need, from interviews</cite></blockquote>
           <blockquote>"Listing your reviews that are three stars and below feels a lot more honest."<cite>Participant, preference test</cite></blockquote>
           <blockquote>"I want to know what's causing my issue, not just mask the symptoms."<cite>Patient need, from interviews</cite></blockquote>
         </div>
-        <p>We ran four tests against that. I designed them, and they did not all win.</p>
-        <p><strong>Patient stories on paid landing pages</strong> won clearly. Sessions reaching the assessment rose by 17%, conversion by a third at 95% confidence, and bounce rate fell by almost two thirds. It went live on the UK landing pages.</p>
-        <p><strong>Highlighting an existing review</strong> also won, with a significant lift in patients starting the assessment.</p>
-        <p><strong>A reviews overview</strong>, showing the spread of ratings including the bad ones, was preferred by most people in a preference test and then produced only a marginal, non-significant uplift on the German homepage. Liking something and acting on it are different measurements.</p>
-        <p><strong>Patient Q&amp;A</strong> made no difference to conversion. Fewer than 1% of visitors asked a question and nobody answered one, so we stopped.</p>
+        <p>I designed and ran four tests against that. They did not all win.</p>
+        <ol class="tests">
+          <li>
+            <div class="th"><span class="no">1</span><span class="nm">Patient stories on paid landing pages</span><span class="tag win">Won</span></div>
+            <p>Sessions reaching the assessment <b>+17%</b>, conversion up <b>a third</b> at 95% confidence, bounce down almost two thirds. Live on the UK landing pages.</p>
+          </li>
+          <li>
+            <div class="th"><span class="no">2</span><span class="nm">Highlighting an existing review</span><span class="tag win">Won</span></div>
+            <p>A significant lift in patients starting the assessment.</p>
+          </li>
+          <li>
+            <div class="th"><span class="no">3</span><span class="nm">A reviews overview, with the bad ratings shown</span><span class="tag">Marginal</span></div>
+            <p>Preferred by most in a preference test, but only a <b>marginal, non-significant</b> uplift on the German homepage. Liking something and acting on it are different measurements.</p>
+          </li>
+          <li>
+            <div class="th"><span class="no">4</span><span class="nm">Patient Q&amp;A</span><span class="tag">No change</span></div>
+            <p><b>No difference</b> to conversion. Fewer than 1% of visitors asked a question and nobody answered one, so we stopped.</p>
+          </li>
+        </ol>
       </section>
 
       <section class="sec" id="content">
